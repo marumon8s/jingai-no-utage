@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ガチャ</title>
+<script src="cloud.js"></script>
 <style>
   :root { color-scheme: dark; --tab:calc(62px + env(safe-area-inset-bottom,0px)); --col:520px; --vw:min(1vw,5.2px); --vmin:min(1vw,1vh,5.2px); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -2502,7 +2503,7 @@ async function socFriends(force){ if(SOC.friends&&!force) return SOC.friends; co
 const socRow=(p,extra)=>{ const c=CHARS.find(x=>x.name===p.icon), fr=decoOf(p.frame)||decoOf("f0"); return `<span class="pic" style="width:38px;height:38px;${fr.css}">${c?artI(c):"👤"}</span>`; };
 async function socRender(tab,sub){ const m=$("socm"); if(!m) return; tab=tab||m.dataset.tab||"rank"; sub=sub||m.dataset.sub||"lv"; m.dataset.tab=tab; m.dataset.sub=sub; const db=await socInit(), box=m.querySelector(".sp");
   const head=`<div class="st"><b>SOCIAL</b><button class="sub" id="socx">✕</button></div><div class="ptabs">${[["rank","ランキング"],["friend","フレンド"]].map(([k,l])=>`<button class="${tab===k?"on":""}" data-st="${k}">${l}</button>`).join("")}</div>`;
-  const note=!db?`<div class="empty">ログインしていないため、ランキングとフレンドは使えません。claude.aiにログインして開いてね。</div>`:(SOC.can===false?`<div class="empty">⚠ このアカウントは閲覧のみのため、自分の記録は送信されません（共有設定が「編集・操作できる」だと記録されます）。</div>`:"");
+  const note=!db?`<div class="empty">ランキングとフレンドは、設定の「☁ クラウドセーブ」からGoogleでログインすると使えます。</div>`:(SOC.can===false?`<div class="empty">⚠ このアカウントは閲覧のみのため、自分の記録は送信されません（共有設定が「編集・操作できる」だと記録されます）。</div>`:"");
   box.innerHTML=head+note+`<div id="socbody"><div class="empty">読み込み中…</div></div>`; $("socx").onclick=socClose; box.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>socRender(b.dataset.st));
   if(!db) return; const body=$("socbody"); socSync(); await SOC.q;
   try{
