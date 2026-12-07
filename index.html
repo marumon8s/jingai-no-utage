@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="人外の宴">
 <meta name="theme-color" content="#0b0919">
 <title>ガチャ</title>
@@ -1722,7 +1722,7 @@ body:has(#v-team.on) #gwal{ display:none !important; }   /* 編成＆強化で�
 }
 @media (max-aspect-ratio:13/10){ #v-menu .mbtns #mset{ display:none !important; } #v-menu #sidebar .sdb[data-k="set"]{ order:-1; display:flex !important; } }
 @media (max-aspect-ratio:13/10){ #v-menu .mbtns{ box-sizing:border-box; right:10px !important; } #v-menu .mbtns .mb{ box-sizing:border-box; width:100%; min-width:0; } }
-@media (max-aspect-ratio:13/10){ body.onmenu{ --tab:env(safe-area-inset-bottom,0px); } body.onmenu #tabs{ display:none !important; } #v-menu #sidebar{ top:max(54px,6.5%) !important; } #v-menu .mbtns{ bottom:calc(14px + env(safe-area-inset-bottom,0px)); } }
+@media (max-aspect-ratio:13/10){ body.onmenu{ --tab:env(safe-area-inset-bottom,0px); } body.onmenu #tabs{ display:none !important; } #v-menu #sidebar{ top:calc(env(safe-area-inset-top,0px) + max(54px,6.5%)) !important; } body.onmenu #v-menu{ bottom:0; } #v-menu .mbtns{ bottom:calc(14px + env(safe-area-inset-bottom,0px)); } }
 /* タップで話すとき：話している間だけ小さくうなずく／吹き出しは暗い箱＋小さな名前 */
 #hbub .hm{ text-align:left !important; background:rgba(10,10,22,.74) !important; border-radius:12px !important; padding:.8em 1em .6em !important; } #hbub .hm p{ font-size:clamp(12px,3.4vw,15px); line-height:1.7; } #hbub .hm small{ display:block; margin-top:.5em; font-size:9.5px; letter-spacing:.2em; opacity:.55; font-family:var(--serif); }
 /* 戦闘の立ち絵：画像自身の光のぼかしは枠で切れるので外側（.aim）の光にまとめ、はみ出しを切らない */
