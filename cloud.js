@@ -6,7 +6,14 @@
 (function(){
   "use strict";
   // ▼ Firebase コンソール「プロジェクトの設定 → マイアプリ」の firebaseConfig をここに貼る（null のままならクラウド機能はオフ）
-  var FB_CONFIG = null;
+  var FB_CONFIG = {
+    apiKey: "AIzaSyD6zz39atyf3m8J6DW4hFoZi7m89xg-V6Y",
+    authDomain: "jingai-no-utage.firebaseapp.com",
+    projectId: "jingai-no-utage",
+    storageBucket: "jingai-no-utage.firebasestorage.app",
+    messagingSenderId: "163955530783",
+    appId: "1:163955530783:web:7b18129a00edb2c6acc92a"
+  };
 
   if (window.claude || !FB_CONFIG) return;
   var EMU = location.hostname === "localhost" || location.hostname === "127.0.0.1";   // 手元の動作確認用（エミュレーターにつなぐ）
