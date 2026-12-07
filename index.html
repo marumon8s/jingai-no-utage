@@ -2093,7 +2093,7 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
   window.__saveNow=async()=>{ if(!ready||!db) return "クラウドに接続できていません"; dirty=true; const t0=+localStorage.getItem(SYN)||0; await push(); return (+localStorage.getItem(SYN)||0)>t0?"":"保存できませんでした（通信中、またはクラウドの方が充実しています）"; };
   // 引き継ぎコード
   window.__saveCode=()=>{ const o={v:1,t:Date.now(),kv:snap()}; return "JNG1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o)))); };
-  window.__saveRestore=async code=>{ let o; try{ o=JSON.parse(decodeURIComponent(escape(atob(String(code).trim().replace(/^JNG1:/,""))))); }catch(e){ return "コードが読み取れませんでした"; }
+  window.__saveRestore=async code=>{ let o; const cm=/JNG1:[A-Za-z0-9+/=\s]+/.exec(String(code)); if(!cm) return "コードが見つかりません（「JNG1:」で始まる文字が貼られていません。コピーできていないかも）"; try{ o=JSON.parse(decodeURIComponent(escape(atob(cm[0].slice(5).replace(/\s+/g,""))))); }catch(e){ return "コードが途中で切れているようです（"+cm[0].length+"文字）。最後までコピーできているか確認してね"; }
     if(!o||!o.kv||typeof o.kv!=="object"||!rich(o.kv)&&!o.kv.gacha_owned) return "このコードにはデータが入っていません";
     const kv={}; Object.keys(o.kv).forEach(k=>{ if(RE.test(k)&&k!==SYN) kv[k]=o.kv[k]; });
     applyKv(kv,Date.now()); if(db&&ready){ dirty=false; try{ await push(true); }catch(e){} } location.reload(); return ""; };
