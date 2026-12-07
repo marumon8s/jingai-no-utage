@@ -1,0 +1,56 @@
+rules_version = '2';
+// 人外の宴〜IDEA CRISIS〜 の Firestore ルール
+// Firebase コンソール「Firestore Database → ルール」にこのファイルの中身を貼って「公開」する。
+//  - セーブデータ：本人だけが読み書きできる
+//  - ランキング（players）：ログインした人は誰でも読める。書けるのは自分の1件だけ
+//  - フレンド（links）：当事者2人だけが読める／作れる／消せる
+//  - それ以外（開発者用の cfg / cfgimg など）は誰も読み書きできない
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function num(v, mx) { return v is number && v >= 0 && v <= mx; }
+    function str(v, mx) { return v is string && v.size() <= mx; }
+    function optStr(d, k, mx) { return !(k in d) || str(d[k], mx); }
+
+    // セーブ：data/users/{uid}/save, save_best, save_bak0〜2
+    match /data/users/{uid}/{slot} {
+      allow read: if isMe(uid);
+      allow write: if isMe(uid)
+        && slot in ['save', 'save_best', 'save_bak0', 'save_bak1', 'save_bak2']
+        && (request.method == 'delete' || (request.resource.data.kv is map && request.resource.data.t is number));
+    }
+
+    // ランキング用のプロフィール（Googleの名前やメールは入れない。ゲーム内の名前だけ）
+    match /players/{uid} {
+      allow read: if signedIn();
+      allow delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['name', 'lv', 'rmax', 'fch', 'fdm', 'icon', 'frame', 'bg', 'code', 'ts'])
+        && str(request.resource.data.name, 20)
+        && num(request.resource.data.lv, 100000)
+        && num(request.resource.data.rmax, 100000)
+        && num(request.resource.data.fch, 1000000)
+        && num(request.resource.data.fdm, 1000000000000000)
+        && optStr(request.resource.data, 'icon', 60)
+        && optStr(request.resource.data, 'frame', 30)
+        && optStr(request.resource.data, 'bg', 30)
+        && str(request.resource.data.code, 8)
+        && request.resource.data.ts is number;
+    }
+
+    // フレンド：links/{a}~{b}（a < b）。どちらか本人だけが作成・閲覧・解除できる
+    match /links/{id} {
+      allow read, delete: if signedIn()
+        && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['a', 'b', 'ts'])
+        && request.resource.data.a is string && request.resource.data.b is string
+        && request.resource.data.a < request.resource.data.b
+        && id == request.resource.data.a + '~' + request.resource.data.b
+        && (request.resource.data.a == request.auth.uid || request.resource.data.b == request.auth.uid)
+        && exists(/databases/$(database)/documents/players/$(request.resource.data.a))
+        && exists(/databases/$(database)/documents/players/$(request.resource.data.b));
+    }
+  }
+}
