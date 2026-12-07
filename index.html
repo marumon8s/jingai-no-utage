@@ -1921,6 +1921,7 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
   <div class="srow"><span></span><button id="trialreset" class="sub">お試しをリセット</button></div>
   <div class="srow"><span>☁ セーブ</span><button id="savenow" class="sub">今すぐセーブ</button></div>
   <div class="srow"><span>📦 引き継ぎコード</span><button id="codeout" class="sub">作る</button><button id="codein" class="sub">復元</button></div>
+  <div class="srow"><span>🗑 データリセット</span><button id="datareset" class="sub">はじめから</button></div>
   <div class="srow end"><button id="totitle" class="sub">タイトルへ</button><button id="setclose" class="gold">とじる</button></div>
 </div></div>
 <div id="boot"><div class="bl">NOW</div><div class="bt">LOADING</div><div class="ring"></div><div class="bar"><i id="bootbar"></i></div><div class="bp" id="bootp">0%</div></div>
@@ -2057,7 +2058,7 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
 (function(){
   const RE=/^(trial_)?gacha_/, SYN="gacha_synct", RSK="gacha_rs";
   const _set=Storage.prototype.setItem, _rem=Storage.prototype.removeItem;
-  let ready=false, dirty=false, db=null, base="", timer=0, busy=false, fails=0, knownR=0, bestR=0, bakSlot=-1;
+  let wiping=false, ready=false, dirty=false, db=null, base="", timer=0, busy=false, fails=0, knownR=0, bestR=0, bakSlot=-1;
   const J=(kv,k)=>{ try{ return JSON.parse(kv[k]||"null"); }catch(e){ return null; } };
   const sum=o=>Object.values(o||{}).reduce((a,b)=>a+(+b||0),0);
   const lvR=kv=>{ const a=J(kv,"gacha_rlv"), f=J(kv,"gacha_flv2"); return ((a&&+a.m||1)-1)*30+((f&&+f.m||1)-1)*30+((f&&+f.c)||0)*10; };   // ステージ難易度の進行も「充実度」に数える
@@ -2075,7 +2076,7 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
     catch(e){ dirty=true; fails++; }
     busy=false; if(dirty&&fails<5) sched(6000);
   }
-  Storage.prototype.setItem=function(k,v){ _set.call(this,k,v); if(this===localStorage&&RE.test(k)&&k!==SYN){ dirty=true; if(ready) sched(); } };
+  Storage.prototype.setItem=function(k,v){ if(wiping&&this===localStorage&&RE.test(k)) return; _set.call(this,k,v); if(this===localStorage&&RE.test(k)&&k!==SYN){ dirty=true; if(ready) sched(); } };
   Storage.prototype.removeItem=function(k){ _rem.call(this,k); if(this===localStorage&&RE.test(k)&&k!==SYN){ dirty=true; if(ready) sched(); } };
   document.addEventListener("visibilitychange",()=>{ if(document.hidden&&ready&&dirty){ clearTimeout(timer); push(); } });
   window.addEventListener("pagehide",()=>{ if(ready&&dirty){ clearTimeout(timer); push(); } });
@@ -2097,6 +2098,15 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
     if(!o||!o.kv||typeof o.kv!=="object"||!rich(o.kv)&&!o.kv.gacha_owned) return "このコードにはデータが入っていません";
     const kv={}; Object.keys(o.kv).forEach(k=>{ if(RE.test(k)&&k!==SYN) kv[k]=o.kv[k]; });
     applyKv(kv,Date.now()); if(db&&ready){ dirty=false; try{ await push(true); }catch(e){} } location.reload(); return ""; };
+  // データリセット：クラウドのセーブ（とランキングの自分の行）を先に消し、成功したら端末のゲームデータを消す。効果音の設定だけは残す
+  window.__saveReset=async()=>{
+    if(db&&base){ try{ await Promise.all(["save","save_best","save_bak0","save_bak1","save_bak2"].map(s=>db.doc(base+"/"+s).delete())); }catch(e){ return "クラウドのセーブを消せませんでした（通信を確認してね）。データはそのままです"; }
+      try{ await db.doc("players/"+base.split("/").pop()).delete(); }catch(e){} }
+    else if(localStorage.getItem("fb_login")==="1") return "クラウドに接続できていません。少し待ってからもう一度試してね（データはそのままです）";
+    wiping=true; ready=false; clearTimeout(timer);
+    const keep=localStorage.getItem("gacha_muted"), ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(RE.test(k)) ks.push(k); }
+    ks.forEach(k=>_rem.call(localStorage,k)); if(keep!=null) _set.call(localStorage,"gacha_muted",keep); try{ sessionStorage.removeItem(RSK); }catch(e){}
+    location.hash="#menu"; location.reload(); return ""; };
   (async()=>{
     try{
       if(!window.claude||!claude.use) return;
@@ -3255,6 +3265,12 @@ function codeModal(mode){ let m=$("codem"); if(m) m.remove(); m=document.createE
     const b=$("codego"); if(!b.dataset.ok){ b.dataset.ok=1; b.textContent="本当に復元する？"; msg.textContent="いまのデータは置き換わります。よければもう一度タップ。"; return; }
     msg.textContent="復元中…"; const r=await window.__saveRestore(t.value); if(r){ msg.textContent=r; b.dataset.ok=""; b.textContent="復元する"; } }; }
 $("savenow").onclick=async()=>{ const b=$("savenow"); if(b.disabled) return; b.disabled=true; b.textContent="セーブ中…"; let m="クラウドに接続できていません"; try{ m=window.__saveNow?await window.__saveNow():m; }catch(e){ m="保存できませんでした"; } b.disabled=false; b.textContent="今すぐセーブ"; ptoast(m||"☁ セーブしました"); };
+$("datareset").onclick=async()=>{ const b=$("datareset"); if(b.disabled) return;
+  if(!b.dataset.ok){ b.dataset.ok=1; b.textContent="本当に消す？"; b.style.background="#a8324a"; clearTimeout(b._t); b._t=setTimeout(()=>{ b.dataset.ok=""; b.textContent="はじめから"; b.style.background=""; },4000); return; }
+  clearTimeout(b._t); b.dataset.ok=""; b.textContent="はじめから"; b.style.background="";
+  if(!confirm("キャラ・レベル・石・図鑑など、すべてのデータを消して最初からにします。"+(localStorage.getItem("fb_login")==="1"?"クラウドのセーブも消えます。":"")+"\n\n先に「📦 引き継ぎコード」を作っておかないと元に戻せません。本当に消しますか？")) return;
+  b.disabled=true; b.textContent="消去中…"; let m=""; try{ m=window.__saveReset?await window.__saveReset():"リセットできませんでした"; }catch(e){ m="リセットできませんでした"; }
+  if(m){ b.disabled=false; b.textContent="はじめから"; ptoast(m); } };
 $("codeout").onclick=()=>codeModal("out"); $("codein").onclick=()=>codeModal("in");
 let trT=0;
 $("trialreset").onclick=()=>{ const b=$("trialreset"); if(busy) return;
