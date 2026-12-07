@@ -7,11 +7,12 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="人外の宴">
 <meta name="theme-color" content="#0b0919">
 <title>ガチャ</title>
 <script src="cloud.js"></script>
+<script src="pwa.js" defer></script>
 <style>
   :root { color-scheme: dark; --tab:calc(62px + env(safe-area-inset-bottom,0px)); --col:520px; --vw:min(1vw,5.2px); --vmin:min(1vw,1vh,5.2px); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -1721,7 +1722,7 @@ body:has(#v-team.on) #gwal{ display:none !important; }   /* 編成＆強化で�
 }
 @media (max-aspect-ratio:13/10){ #v-menu .mbtns #mset{ display:none !important; } #v-menu #sidebar .sdb[data-k="set"]{ order:-1; display:flex !important; } }
 @media (max-aspect-ratio:13/10){ #v-menu .mbtns{ box-sizing:border-box; right:10px !important; } #v-menu .mbtns .mb{ box-sizing:border-box; width:100%; min-width:0; } }
-@media (max-aspect-ratio:13/10){ body.onmenu{ --tab:env(safe-area-inset-bottom,0px); } body.onmenu #tabs{ display:none !important; } #v-menu #sidebar{ top:max(54px,6.5%) !important; } #v-menu .mbtns{ bottom:calc(14px + env(safe-area-inset-bottom,0px)); } }
+@media (max-aspect-ratio:13/10){ body.onmenu{ --tab:env(safe-area-inset-bottom,0px); } body.onmenu #tabs{ display:none !important; } #v-menu #sidebar{ top:calc(env(safe-area-inset-top,0px) + max(54px,6.5%)) !important; } body.onmenu #v-menu{ bottom:0; } #v-menu .mbtns{ bottom:calc(14px + env(safe-area-inset-bottom,0px)); } }
 /* タップで話すとき：話している間だけ小さくうなずく／吹き出しは暗い箱＋小さな名前 */
 #hbub .hm{ text-align:left !important; background:rgba(10,10,22,.74) !important; border-radius:12px !important; padding:.8em 1em .6em !important; } #hbub .hm p{ font-size:clamp(12px,3.4vw,15px); line-height:1.7; } #hbub .hm small{ display:block; margin-top:.5em; font-size:9.5px; letter-spacing:.2em; opacity:.55; font-family:var(--serif); }
 /* 戦闘の立ち絵：画像自身の光のぼかしは枠で切れるので外側（.aim）の光にまとめ、はみ出しを切らない */
@@ -1867,6 +1868,7 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
 /* メニューの名前バー：プロフィールで選んだフレームと背景をしっかり見せる */
 #mplv{ align-items:center !important; padding:5px 18px 5px 6px !important; gap:12px !important; border-color:rgba(255,255,255,.35) !important; overflow:visible; }
 #mplv .pic{ margin:0 !important; }
+.pic{ align-items:center; justify-content:center; } .pic .pic0{ width:62%; height:62%; margin-top:14%; color:rgba(243,233,210,.55); flex:none; }
 #mplv .pn,#mplv .pl{ position:relative; top:0; }
 /* 横画面：立ち絵の頭が、上のSTAGE表示やボタンに重なって切れないよう、ヘッダの下から配置 */
 @media (min-aspect-ratio:13/10){ #bastage > .aly .aim{ top:11% !important; bottom:0 !important; } #bastage > .aly:not(.e) .aim{ top:11% !important; } }
@@ -2490,7 +2492,8 @@ const decoOf=id=>DECOS.find(d=>d.id===id);
 function profSave(){ try{ setTimeout(()=>{ try{ socSync(); }catch(e){} },300);  localStorage.setItem("gacha_decos",JSON.stringify(decos)); localStorage.setItem("gacha_prof",JSON.stringify(prof)); }catch(e){} }
 function giveDeco(id,quiet){ if(decos.includes(id)) return false; decos.push(id); profSave(); if(!quiet) ptoast("🎁 プロフィール装飾「"+decoOf(id).n+"」を獲得！"); return true; }
 function profChar(){ const c=CHARS.find(x=>x.name===prof.icon&&owned[x.name]); if(c) return c; const o={SSR:0,SR:1,R:2,N:3}; return CHARS.filter(x=>owned[x.name]).sort((a,b)=>o[a.rarity]-o[b.rarity])[0]||null; }
-const profIcon=(px)=>{ const c=profChar(), fr=decoOf(prof.frame)||decoOf("f0"); return `<span class="pic" style="width:${px}px;height:${px}px;${fr.css}">${c?artI(c):"👤"}</span>`; };
+const PIC0='<svg class="pic0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2"/><path d="M3.6 21.2c.7-4.6 4.2-7.4 8.4-7.4s7.7 2.8 8.4 7.4z"/></svg>';   // アイコン未設定のときの人型（枠の中央に表示）
+const profIcon=(px)=>{ const c=profChar(), fr=decoOf(prof.frame)||decoOf("f0"); return `<span class="pic" style="width:${px}px;height:${px}px;${fr.css}">${c?artI(c):PIC0}</span>`; };
 function mplvRender(){ const e=$("mplv"); if(!e) return; try{ const bg=(decoOf(prof.bg)||decoOf("b0")).css.match(/background:([^;]+)/); e.style.background=bg?`linear-gradient(90deg,rgba(12,8,26,.72),rgba(12,8,26,.28)),${bg[1]}`:""; }catch(_){}
   e.innerHTML=`${profIcon(50)}<span class="pn">${(pname||"名前をつける").replace(/[<>&]/g,"")}</span><span class="pl">Lv ${plv()}</span><i>✎</i>`; e.onclick=profOpen; }
 function profRender(tab){ const m=$("profm"); if(!m) return; tab=tab||m.dataset.tab||"icon"; m.dataset.tab=tab; const bg=decoOf(prof.bg)||decoOf("b0");
@@ -2517,7 +2520,7 @@ function socMe(){ return {name:pname||"名無し",lv:plv(),rmax:(typeof rMax!=="
 function socSync(){ SOC.q=SOC.q.then(async()=>{ try{ const db=await socInit(); if(!db||!SOC.uid||SOC.can===false) return; const me=socMe(), k=JSON.stringify(me); if(k===SOC.last) return; await db.doc("players/"+SOC.uid).set({...me,ts:Date.now()}); SOC.last=k; }catch(e){} }); }
 setTimeout(socSync,3500);
 async function socFriends(force){ if(SOC.friends&&!force) return SOC.friends; const db=await socInit(), set=new Set(); if(db&&SOC.uid){ for(const f of ["a","b"]){ try{ const q=await db.collection("links").where(f,"==",SOC.uid).get(); q.docs.forEach(d=>{ const x=d.data(); const o=f==="a"?x.b:x.a; if(o) set.add(o); }); }catch(e){} } } SOC.friends=set; return set; }
-const socRow=(p,extra)=>{ const c=CHARS.find(x=>x.name===p.icon), fr=decoOf(p.frame)||decoOf("f0"); return `<span class="pic" style="width:38px;height:38px;${fr.css}">${c?artI(c):"👤"}</span>`; };
+const socRow=(p,extra)=>{ const c=CHARS.find(x=>x.name===p.icon), fr=decoOf(p.frame)||decoOf("f0"); return `<span class="pic" style="width:38px;height:38px;${fr.css}">${c?artI(c):PIC0}</span>`; };
 async function socRender(tab,sub){ const m=$("socm"); if(!m) return; tab=tab||m.dataset.tab||"rank"; sub=sub||m.dataset.sub||"lv"; m.dataset.tab=tab; m.dataset.sub=sub; const db=await socInit(), box=m.querySelector(".sp");
   const head=`<div class="st"><b>SOCIAL</b><button class="sub" id="socx">✕</button></div><div class="ptabs">${[["rank","ランキング"],["friend","フレンド"]].map(([k,l])=>`<button class="${tab===k?"on":""}" data-st="${k}">${l}</button>`).join("")}</div>`;
   const note=!db?`<div class="empty">ランキングとフレンドは、設定の「☁ クラウドセーブ」からGoogleでログインすると使えます。</div>`:(SOC.can===false?`<div class="empty">⚠ このアカウントは閲覧のみのため、自分の記録は送信されません（共有設定が「編集・操作できる」だと記録されます）。</div>`:"");
@@ -2539,7 +2542,7 @@ async function socRender(tab,sub){ const m=$("socm"); if(!m) return; tab=tab||m.
       body.querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>socProfile(b.dataset.pid)); }
   }catch(e){ body.innerHTML=`<div class="empty">読み込めませんでした。しばらくしてからもう一度。</div>`; } }
 async function socProfile(id){ const m=$("socm"), db=SOC.db; if(!db) return; const d=await db.doc("players/"+id).get().catch(()=>null); if(!d||!d.exists) return; const p=d.data(), bg=decoOf(p.bg)||decoOf("b0"), c=CHARS.find(x=>x.name===p.icon), fr=decoOf(p.frame)||decoOf("f0"), isF=SOC.friends&&SOC.friends.has(id);
-  m.querySelector(".sp").innerHTML=`<div class="st"><b>PROFILE</b><button class="sub" id="socx">✕</button></div><div class="pcard" style="${bg.css}"><span class="pic" style="width:72px;height:72px;${fr.css}">${c?artI(c):"👤"}</span><div class="pt"><div class="pn2">${esc2(p.name)}</div><div class="pl2">PLAYER Lv ${+p.lv||1}</div></div></div><div class="pstats"><div><small>最高難易度</small><b>Lv ${+p.rmax||1}</b></div><div><small>フィーバー最大CHAIN</small><b>${+p.fch||0}</b></div><div><small>フィーバー最大ダメージ</small><b>${(+p.fdm||0).toLocaleString()}</b></div></div><div style="display:flex;gap:10px;margin-top:14px"><button class="sub" id="sbk" style="flex:1">◀ もどる</button>${isF?`<button class="sub" id="sunf" style="flex:1">フレンド解除</button>`:""}</div>`;
+  m.querySelector(".sp").innerHTML=`<div class="st"><b>PROFILE</b><button class="sub" id="socx">✕</button></div><div class="pcard" style="${bg.css}"><span class="pic" style="width:72px;height:72px;${fr.css}">${c?artI(c):PIC0}</span><div class="pt"><div class="pn2">${esc2(p.name)}</div><div class="pl2">PLAYER Lv ${+p.lv||1}</div></div></div><div class="pstats"><div><small>最高難易度</small><b>Lv ${+p.rmax||1}</b></div><div><small>フィーバー最大CHAIN</small><b>${+p.fch||0}</b></div><div><small>フィーバー最大ダメージ</small><b>${(+p.fdm||0).toLocaleString()}</b></div></div><div style="display:flex;gap:10px;margin-top:14px"><button class="sub" id="sbk" style="flex:1">◀ もどる</button>${isF?`<button class="sub" id="sunf" style="flex:1">フレンド解除</button>`:""}</div>`;
   $("socx").onclick=socClose; $("sbk").onclick=()=>socRender(m.dataset.tab,m.dataset.sub);
   if(isF&&$("sunf")) $("sunf").onclick=async()=>{ try{ const [a,b]=[SOC.uid,id].sort(); await db.doc("links/"+a+"~"+b).delete(); SOC.friends=null; toast("解除しました"); socRender("friend"); }catch(e){} }; }
 function socOpen(){ let m=$("socm"); if(!m){ m=document.createElement("div"); m.id="socm"; m.className="ovl"; m.innerHTML='<div class="sp"></div>'; document.body.appendChild(m); m.addEventListener("click",e=>{ if(e.target===m) socClose(); }); } socRender("rank","lv"); void m.offsetWidth; m.classList.add("on"); tone(880,0,.06,"square",.08); tone(1320,.04,.09,"square",.07); }
