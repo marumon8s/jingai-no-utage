@@ -5504,9 +5504,14 @@ pullDb();
     try{ if(typeof bgmEl!=="undefined"){ bgmWant=false; bgmEl.pause(); bgmEl.volume=0; bgmStop=0; } }catch(e){}
     try{ if(typeof ac!=="undefined"&&ac&&ac.state==="running") ac.suspend(); }catch(e){}
     pauseAnims(); }
+  // iPhoneのスリープ復帰：音声が "suspended" ではなく "interrupted" になり、再生も次のタップまでブロックされることがあるため、状態を問わず再開を試み、だめなら最初のタップで再開する
+  function revive(){ try{ if(typeof ac!=="undefined"&&ac&&ac.state!=="running"&&ac.state!=="closed") ac.resume().catch(()=>{}); }catch(e){}
+    try{ if(typeof bgmEl!=="undefined"&&bgmEl&&bgmWant&&bgmEl.paused){ const pr=bgmEl.play(); if(pr&&pr.catch) pr.catch(()=>{}); } }catch(e){} }
+  let rvT=0; function reviveSoon(){ revive(); clearTimeout(rvT); rvT=setTimeout(revive,400); setTimeout(revive,1500); }
+  ["pointerdown","touchend","click"].forEach(e=>document.addEventListener(e,()=>{ try{ if(typeof ac!=="undefined"&&ac&&ac.state!=="running"&&ac.state!=="closed") revive(); }catch(x){} },{passive:true,capture:true}));
   function comeBack(){ if(!away) return; away=false;
-    try{ if(typeof ac!=="undefined"&&ac&&ac.state==="suspended") ac.resume(); }catch(e){}
-    resumeAnims(); wake(); }
+    reviveSoon(); resumeAnims(); wake();
+    try{ if(typeof B!=="undefined"&&B&&B.lid) window.dispatchEvent(new Event("resize")); }catch(e){} }
   document.addEventListener("visibilitychange",()=>{ document.hidden?goAway():comeBack(); });
   window.addEventListener("pagehide",goAway); window.addEventListener("pageshow",()=>{ if(!document.hidden) comeBack(); });
   window.addEventListener("blur",()=>{ if(document.hidden) goAway(); }); window.addEventListener("focus",()=>{ if(!document.hidden) comeBack(); });
