@@ -566,19 +566,29 @@ body:has(#v-gacha.on) #tabs{ background-color:rgba(16,13,26,.94) !important; }
   .cimg { object-fit:cover !important; border-radius:50%; aspect-ratio:1; }
   .cimg.cut { object-fit:contain !important; border-radius:0 !important; filter:drop-shadow(0 0 10px #fff4); }
   .sc .cimg { border-radius:10px; aspect-ratio:auto; }
-  .photo { width:1400px; height:1045px; background:url(assets/img02.jpg) 0 0/1400px 1045px no-repeat; }
+  .photo { width:1400px; height:1045px; background:url(assets/img56.webp) 0 0/1400px 1045px no-repeat; }
   #cdoor { position:absolute; inset:0; z-index:4; display:none; overflow:hidden; background:#000; opacity:0; transition:opacity .6s; }
   #cdoor.on { display:block; } #cdoor.vis { opacity:1; }
   #dphoto { position:absolute; left:0; top:0; width:1400px; height:1045px; transform-origin:0 0; will-change:transform; }
   #dphoto > .photo { position:absolute; left:0; top:0; }
-  #dframe { position:absolute; left:375.1px; top:674.9px; width:69.4px; height:163.3px; perspective:347px; }
+  /* 引きの画で画像の上下が余る分を、空とアスファルトの色でつなぐ */
+  #dphoto::before,#dphoto::after { content:""; position:absolute; left:-3000px; width:7400px; height:3000px; pointer-events:none; }
+  #dphoto::before { bottom:calc(100% - 1px); background:linear-gradient(to top,#b1bec3,#a9b8c0); }
+  #dphoto::after { top:calc(100% - 1px); background:linear-gradient(to bottom,#4a4946 0,#403f3c 40%,#343331); }
+  #dframe { display:none; position:absolute; left:371.6px; top:675.5px; width:70.1px; height:163px; perspective:350px; }
   #dlight { position:absolute; inset:0; overflow:hidden; background:radial-gradient(ellipse at 50% 70%,#2a1a0a,#0a0603); }
   #dlight::after { content:""; position:absolute; inset:-20%; opacity:0; transition:opacity 1.1s ease-in;
     background:radial-gradient(ellipse at 50% 55%,var(--d1,#fff) 0%,var(--d2,#f3f6ff) 30%,var(--d3,#cfd8ee) 65%,var(--d4,#5d6680) 100%); }
   #dlight.on::after { opacity:1; }
-  #dleaf { position:absolute; inset:0; transform-origin:0 50%; overflow:hidden; backface-visibility:hidden; }
-  #dleaf .photo { position:absolute; left:-375.1px; top:-674.9px; }
-  #dglow { position:absolute; left:409.8px; top:756.6px; width:278px; height:392px; margin:-196px 0 0 -139px; opacity:0; mix-blend-mode:screen;
+  #dleaf { position:absolute; inset:0; transform-origin:100% 50%; overflow:hidden; backface-visibility:hidden; }
+  #dleaf .photo { position:absolute; left:-371.6px; top:-675.5px; }
+  /* ドアのアップ（高解像度）と、ドアが開く連番画像（モデルのアニメーションを描画したもの） */
+  #dphoto>.dd,#dseq { position:absolute; pointer-events:none; -webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent); -webkit-mask-composite:source-in; mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent); mask-composite:intersect; }
+  #dphoto>.dd { left:300px; top:590px; width:215px; height:335px; background:url(assets/img57.webp) 0 0/100% 100% no-repeat; opacity:0; transition:opacity .7s ease; }
+  #cdoor.hi .dd { opacity:1; }
+  #dseq { left:350px; top:658px; width:115px; height:198px; opacity:0; }
+  #dseq img { position:absolute; left:0; top:0; width:100%; height:100%; opacity:0; }
+  #dglow { position:absolute; left:406.7px; top:757.5px; width:278px; height:392px; margin:-196px 0 0 -139px; opacity:0; mix-blend-mode:screen;
     background:radial-gradient(ellipse,#fff 0%,var(--dg1,#ffffffaa) 25%,var(--dg2,#dfe8ff55) 50%,transparent 72%); }
   #dshade { position:absolute; inset:0; opacity:.25; transition:opacity 2s; pointer-events:none;
     background:radial-gradient(circle at 50% 46%,transparent 14%,rgba(0,0,0,.72) 92%); }
@@ -907,7 +917,7 @@ h2,h1,.thead h2,#bsel h2,#bmode h2,#v-zukan h2,#bend h2 { font-family:var(--seri
 #benemy .esos { height:4px; border-radius:2px; background:rgba(255,255,255,.14); margin:3px auto 0; width:80%; overflow:hidden; } #benemy.multi .esos { width:94%; }
 #benemy .esos i { display:block; height:100%; background:linear-gradient(90deg,#c8a6ff,#ff9ac4); transition:width .3s; } #benemy .esos.hot i { animation:soHot .6s ease-in-out infinite alternate; } @keyframes soHot { to { filter:brightness(1.6); } }
 #bsos small { font-size:9px; letter-spacing:.15em; opacity:.7; margin-left:4px; }
-@keyframes blastPop { 0% { transform:translate(-50%,-50%) scale(.2); opacity:0; } 25% { transform:translate(-50%,-50%) scale(1.25); opacity:1; } 100% { transform:translate(-50%,-50%) scale(1.9); opacity:0; filter:blur(3px); } }
+@keyframes blastPop { 0% { transform:translate(-50%,-50%) scale(.2); opacity:0; } 25% { transform:translate(-50%,-50%) scale(1.25); opacity:1; } 100% { transform:translate(-50%,-50%) scale(1.9); opacity:0; } }
 .fxbark { position:absolute; transform:translate(-50%,-100%); max-width:150px; padding:5px 11px; border-radius:14px; background:rgba(255,246,236,.95); color:#3a2430; font-family:var(--serif); font-weight:600; font-size:12px; line-height:1.35; text-align:center; letter-spacing:.04em; box-shadow:0 4px 14px #0006; z-index:7; pointer-events:none; animation:barkIn 1.6s ease forwards; }
 .fxbark::after { content:""; position:absolute; left:50%; bottom:-5px; width:9px; height:9px; background:inherit; transform:translateX(-50%) rotate(45deg); border-radius:0 0 3px 0; }
 .fxbark.e { background:rgba(58,34,52,.95); color:#ffe8ef; border:1px solid rgba(230,196,128,.7); }
@@ -1828,6 +1838,7 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
 .fxchant.blow .cface,.fxchant.blow .clines,.fxchant.blow .cspd{ transition:opacity .45s; opacity:.0 !important; }
 .fxchant.blow .cfin2{ transition:opacity .5s,transform .5s; opacity:0; transform:translateY(-50%) scale(1.25); }
 .fxchant.bf{ background:none; opacity:1; transition:none; }
+.fxchant .cfin2 .ch.all{ padding:1.8em 1em; margin:-1.8em -1em; }   /* 夜間版: 光の広がりより外まで箱を取り、端で切れて四角く見えるのを防ぐ。位置は変えない */
 .fxchant .ch.all{ animation:chSlamAll .5s cubic-bezier(.12,1.8,.3,1) forwards, chGlow .5s ease-in-out .5s infinite alternate; }
 @keyframes chSlamAll{ 0%{ opacity:0; transform:scale(4); filter:blur(16px); } 55%{ opacity:1; filter:blur(0); } 100%{ opacity:1; transform:none; } }
 .fxchant .cemb{ position:absolute; left:50%; top:50%; width:var(--s,18px); height:var(--s,18px); margin:calc(var(--s,18px)/-2) 0 0 calc(var(--s,18px)/-2); border-radius:50%; background:radial-gradient(circle,#fff,#ffd34d 45%,#ff5a2a 75%,transparent); z-index:6; opacity:0; animation:cemb .9s cubic-bezier(.2,.6,.3,1) both; }
@@ -1846,7 +1857,7 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
 @keyframes cfaceOut{ 0%{ opacity:1; transform:translate(-42.8%,-35%) scale(1); filter:drop-shadow(0 0 26px #ff3a1a99) brightness(1.2); } 40%{ opacity:1; transform:translate(-42.8%,-35%) scale(1.12); filter:drop-shadow(0 0 60px #ffd34d) brightness(2.6) saturate(.3); } 100%{ opacity:0; transform:translate(-42.8%,-35%) scale(1.3); filter:drop-shadow(0 0 80px #fff) brightness(4) saturate(0); } }
 #nzst{ transition:opacity .15s; }
 #v-battle:has(.fxcut) #nzst,#v-battle:has(.fxchant) #nzst,#v-battle:has(.tgov) #nzst,#v-battle:has(.fxsos) #nzst,#v-battle:has(.fxcall) #nzst{ opacity:0 !important; }
-.fxchant .cfin2 .mar{ display:inline-block; width:.74em; height:.74em; margin:0 .05em; border-radius:50%; border:.13em solid #fff; vertical-align:-.04em; box-sizing:border-box; -webkit-text-fill-color:initial; box-shadow:0 0 12px #ffd34d,0 0 30px #ff7a2a,inset 0 0 10px #ff7a2a88; }
+.fxchant .cfin2 .mar{ display:inline-block; width:.8em; height:.8em; margin:0 .02em; border-radius:50%; border:.2em solid #fff; vertical-align:-.06em; box-sizing:border-box; -webkit-text-fill-color:initial; box-shadow:0 0 0 .075em #a3160c,inset 0 0 0 .075em #a3160c,0 0 12px .075em #ffd34d,0 0 30px .075em #ff7a2a,inset 0 0 10px #ff7a2a88; }   /* 夜間版: ○を文字と同じ太さ・赤い縁取りに（細い白枠だけで文字より薄く見えていた） */
 #bord .oc{ position:relative; }
 #bord .oc.boost{ animation:ocBoost .8s ease-out 3; z-index:4; }
 #bord .oc.boost::after{ content:attr(data-tg); position:absolute; right:-5px; top:-9px; font-size:12px; filter:drop-shadow(0 0 4px #7fd8ff); animation:ocTag .8s ease-out 3; }
@@ -1911,6 +1922,73 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
 @keyframes lbPop{ 0%{ transform:translate(-50%,-30%) scale(.2); opacity:0; } 14%{ transform:translate(-50%,-50%) scale(1.18); opacity:1; } 24%{ transform:translate(-50%,-50%) scale(1); } 82%{ transform:translate(-50%,-56%) scale(1); opacity:1; } 100%{ transform:translate(-50%,-82%) scale(.96); opacity:0; } }
 .lbub.x{ font-size:27px; border-color:#ff3b7a; color:#c4145a; letter-spacing:.04em; }
 #v-battle #nzst.nzside{ opacity:1 !important; }
+
+
+/* ===== 戦闘の軽量化：光るアニメは「影を固定して、不透明度だけ変える」方式に（見た目はほぼそのまま／毎フレームの影の再描画をなくす） ===== */
+@keyframes gOp{ from{ opacity:.12; } to{ opacity:1; } }
+@keyframes gIc{ from{ opacity:.8; } to{ opacity:1; } }
+@keyframes qUp{ to{ transform:translateY(-3px); } }
+.bm.ready{ animation:none !important; box-shadow:0 0 6px #ffd34d88; }
+.bm.ready:not(.kyo):not(.frz)::after,#benemy.picking .ec:not(.kyo):not(.frz)::after,#benemy .ec.boss:not(.kyo):not(.frz)::after,#bcmd button.sp1::after,#bcmd button.sp2::after,#bcmd button.sp3::after,#bcmd button.sp4::after,#bcmd button.gold::after,.bm.queued:not(.kyo):not(.frz)::after{ content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; z-index:2; will-change:opacity; }
+.bm.ready:not(.kyo):not(.frz)::after{ box-shadow:0 0 22px #ffd34d, inset 0 0 16px #ffd34d66; animation:gOp .7s ease-in-out infinite alternate; }
+.bm.ready .a > :not(.eb){ animation:gIc .7s ease-in-out infinite alternate !important; filter:drop-shadow(0 0 8px #ffe9a8); }
+.bm.queued{ animation:qUp .5s ease-in-out infinite alternate !important; }
+.bm.queued:not(.kyo):not(.frz)::after{ background:rgba(255,255,255,.3); animation:gOp .5s ease-in-out infinite alternate; }
+#benemy .ec.boss{ animation:none !important; }
+#benemy .ec.boss:not(.kyo):not(.frz)::after{ box-shadow:0 0 34px rgba(255,59,75,.85); animation:gOp 1.6s ease-in-out infinite alternate; }
+#benemy.picking .ec{ animation:qUp .7s ease-in-out infinite alternate !important; }
+#benemy.picking .ec:not(.kyo):not(.frz)::after{ box-shadow:0 0 22px #ff9ac4, inset 0 0 14px #ff9ac455; animation:gOp .7s ease-in-out infinite alternate; }
+.bm.kyo,.ec.kyo{ animation:none !important; box-shadow:0 0 14px #ff3b4b, inset 0 0 10px #ff3b4b66; }
+#bcmd button.sp1,#bcmd button.sp2,#bcmd button.sp3,#bcmd button.sp4{ animation:none !important; position:relative; box-shadow:0 0 5px rgba(var(--sr),.25); }
+#bcmd button.sp1::after,#bcmd button.sp2::after,#bcmd button.sp3::after,#bcmd button.sp4::after{ box-shadow:0 0 18px rgba(var(--sr),.85),0 0 8px rgba(var(--sr),.45) inset; animation:gOp 1.4s ease-in-out infinite alternate; }
+#bcmd button.gold{ animation:none !important; position:relative; box-shadow:0 0 6px rgba(220,200,142,.35); }
+#bcmd button.gold::after{ box-shadow:0 0 22px rgba(220,200,142,.85); animation:gOp 1.6s ease-in-out infinite alternate; }
+
+/* ===== 戦闘画面：キャラ画像の輪郭の光・影をなくして見やすく＆軽く（凍結などの状態表示と演出は残す） ===== */
+#v-battle #bastage .aim,#v-battle #bfoe .aim,#v-battle #benemy .bart,#v-battle #bparty .bm .a,#v-battle #bparty .bm .a > :not(.eb),#v-battle .cimg.cut,#v-battle #benemy .ec .a{ filter:none; }
+
+/* ===== 戦闘のカード：属性の枠をやめてレア度の枠だけに（属性は隅のバッジで分かる）。ぼかしの光は無しの細い枠 ===== */
+#v-battle .bm[data-r="N"] .a[data-e]{ box-shadow:0 0 0 1.5px #aab4c4; }
+#v-battle .bm[data-r="R"] .a[data-e]{ box-shadow:0 0 0 2px #5aa9ff; }
+#v-battle .bm[data-r="SR"] .a[data-e]{ box-shadow:0 0 0 2px #e0b3ff; }
+#v-battle .bm[data-r="SSR"] .a[data-e]{ box-shadow:0 0 0 2px #ffe27a; }
+
+/* ===== 撃破演出の軽量化：リングは幅高さではなく拡大で動かす（枠線の太さは一定・見た目はほぼ同じ） ===== */
+@keyframes rgx{ to{ transform:translate(-50%,-50%) scale(1); opacity:0; } }
+.fxring{ width:282px; height:282px; border:0; transform:translate(-50%,-50%) scale(.12); animation:rgx .6s ease-out forwards; will-change:transform,opacity; }
+.fxsp{ will-change:transform,opacity; }
+
+/* ===== 戦闘UIの文字を明朝系に統一：技名ボタン・HPラベル・STAGE・TURN（SP/SOSO%/カットインの技名は既に明朝） ===== */
+#bcmd button,#bstage,.hprow .hpl,#bord em{ font-family:var(--serif),serif; }
+/* 必殺カットイン中は背景アニメを止める（暗幕の下で見えないため。再開は暗幕が消え始める前） */
+body.cutcover #bbg, body.cutcover #bbg *, body.cutcover #bbg *::before, body.cutcover #bbg *::after{ animation-play-state:paused !important; }
+</style>
+<style id="hostpad-fix">/* 夜間版: 配信先(アプリ内ビュー)が :root に下の安全領域paddingを足している時は、戦闘画面で同じ分を二重に取らない。足していない環境(PC・公開版)は従来どおり */
+html.hostpad body.infight{ --tab:0px; } html.hostpad body.infight #v-battle{ padding-bottom:0 !important; }
+/* 同じ考えを下タブ・メニュー・下から出るシートへ(T16): rootのpaddingが安全領域を既に確保しているので、ページ側で env() を足さない */
+html.hostpad{ --tab:62px; } html.hostpad #tabs{ padding-bottom:0; }
+html.hostpad #shopm .sp, html.hostpad #profm .sp, html.hostpad #socm .sp, html.hostpad #achm .sp{ padding-bottom:18px; }
+@media (max-aspect-ratio:13/10){ html.hostpad body.onmenu{ --tab:0px; } html.hostpad #v-menu .mbtns{ bottom:14px; } }
+</style>
+<style id="modal-fade">/* 夜間版T5: 設定・図鑑カード・ホーム編成シートが開閉とも一瞬で切り替わっていたのを、フェード＋ふわっと動かす。
+   display の切り替えごと遷移させる(allow-discrete)ので、閉じた後は従来どおり display:none＝何も動かない。非対応ブラウザは従来どおり瞬時。 */
+@supports (transition-behavior:allow-discrete){
+  #set,#zmodal{ opacity:0; transition:opacity .38s ease, display .38s allow-discrete; }
+  #set.on,#zmodal.on{ opacity:1; }
+  #set .setp{ transform:translateY(18px) scale(.96); transition:transform .5s cubic-bezier(.2,.9,.25,1); }
+  #set.on .setp{ transform:none; }
+  #rsheet{ opacity:0; transform:translateY(46px); transition:opacity .32s ease, transform .45s cubic-bezier(.2,.9,.25,1), display .45s allow-discrete; }
+  #rsheet.on{ opacity:1; transform:none; animation:none; }
+  @starting-style{
+    #set.on,#zmodal.on{ opacity:0; }
+    #set.on .setp{ transform:translateY(18px) scale(.96); }
+    #rsheet.on{ opacity:0; transform:translateY(46px); }
+  }
+}
+/* 夜間版: 敵の立ち絵が上端で見切れない仕組み（キャラごとの調整は不要）。
+   以前は枠を translate:0 -3.6vh で持ち上げていたため、枠の上端が#bastageの外へ出て、縦長の全身立ち絵は頭が切れた。
+   持ち上げをやめ、同じ分だけ枠の下端を上げる。足元の位置は従来と同じで、枠は常に#bastageの内側(上端は2%)に収まる＝どんな画像でも枠内(contain)なので見切れない。 */
+#bastage > #bfoe .fo .aim{ translate:none; bottom:calc(38% + 3.6vh); }
 </style>
 </head>
 <body>
@@ -1937,11 +2015,11 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
 
 <section id="v-title">
   <div class="tstars" id="tstars"></div><div class="trays"></div><div id="tfloat"></div>
-  <div class="tlogo"><small>DAWN OF INHUMANS</small><h1 id="ttitle">人外の宴</h1><div class="tsub">〜 IDEA CRISIS 〜</div></div>
+  <div class="tlogo"><small>DAWN OF INHUMANS</small><h1 id="ttitle">人外の宴</h1><div class="tsub">〜 SOSO CRISIS 〜</div></div>
   <div class="tstart">TAP TO START</div><div class="tver" id="tver">© 西取手発電所</div>
 </section>
 <section id="v-menu" class="view">
-  <div class="mhead"><b>人外の宴</b><small>IDEA CRISIS</small></div>
+  <div class="mhead"><b>人外の宴</b><small>SOSO CRISIS</small></div>
   <div id="mplv"></div>
   <div id="room">
     <div class="rwall"></div>
@@ -2041,7 +2119,7 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
   <div id="cpil"></div>
   <canvas id="cfx"></canvas>
 <div id="corbs"></div>
-  <div id="cdoor"><div id="dphoto"><div class="photo"></div><div id="dglow"></div>
+  <div id="cdoor"><div id="dphoto"><div class="photo"></div><div class="dd"></div><div id="dseq"></div><div id="dglow"></div>
     <div id="dframe"><div id="dlight"></div><div id="dleaf"><div class="photo"></div></div></div></div><div id="dshade"></div><div id="dhint"></div><div id="dtun"><i></i><i></i><i></i><i></i><i></i></div></div>
   <div id="cstair"><div class="sworld" id="sworld"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="swl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a0a10"/><stop offset="1" stop-color="#23232c"/></linearGradient><linearGradient id="swr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0a0a10"/><stop offset="1" stop-color="#23232c"/></linearGradient><linearGradient id="swc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050508"/><stop offset="1" stop-color="#1a1a22"/></linearGradient><radialGradient id="swg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b1e"/><stop offset="1" stop-color="#ff3b1e00"/></radialGradient></defs>
     <polygon points="0,0 100,0 66,30 34,30" fill="url(#swc)"/><polygon points="0,0 34,30 34,74 0,100" fill="url(#swl)"/><polygon points="100,0 66,30 66,74 100,100" fill="url(#swr)"/><rect x="34" y="30" width="32" height="44" fill="#07070b"/>
@@ -2140,8 +2218,8 @@ img[src$="img24.webp"]:not(.lfg){ filter:drop-shadow(0 0 2px #fff) drop-shadow(0
 <script>
 // 起動時に写真を先に読み込み、終わるまでローディング画面を出す（10秒で打ち切り）
 (function(){
-  const L=["assets/img01.jpg", "assets/img02.jpg", "assets/img03.webp", "assets/img04.jpg", "assets/img05.webp", "assets/img06.jpg", "assets/img07.jpg", "assets/img08.jpg", "assets/img09.webp", "assets/img10.webp", "assets/img11.webp", "assets/img12.webp", "assets/img13.webp", "assets/img14.jpg", "assets/img15.jpg"]; let n=0, fin=false; const bar=document.getElementById("bootbar"), pc=document.getElementById("bootp"), boot=document.getElementById("boot");
-  function done(){ if(fin) return; fin=true; bar.style.width="100%"; pc.textContent="100%"; setTimeout(()=>{ boot.classList.add("off"); setTimeout(()=>boot.remove(),700); },250); }
+  const L=["assets/img01.jpg", "assets/img56.webp", "assets/img57.webp", "assets/img03.webp", "assets/img04.jpg", "assets/img05.webp", "assets/img06.jpg", "assets/img07.jpg", "assets/img08.jpg", "assets/img09.webp", "assets/img10.webp", "assets/img11.webp", "assets/img12.webp", "assets/img13.webp", "assets/img14.jpg", "assets/img15.jpg"]; let n=0, fin=false; const bar=document.getElementById("bootbar"), pc=document.getElementById("bootp"), boot=document.getElementById("boot");
+  function done(){ if(fin) return; fin=true; bar.style.width="100%"; pc.textContent="100%"; setTimeout(()=>{ window.__bootDone=1; try{ dispatchEvent(new Event("bootdone")); }catch(e){} boot.classList.add("off"); setTimeout(()=>boot.remove(),700); },250); }
   function tick(){ n++; const p=Math.round(n/L.length*100); bar.style.width=p+"%"; pc.textContent=p+"%"; if(n>=L.length) done(); }
   L.forEach(u=>{ const i=new Image(); i.onload=i.onerror=tick; i.src=u; });
   setTimeout(done,10000);
@@ -2216,7 +2294,7 @@ const art = c => c.img ? `<img class="cimg${c.cut?" cut":""}" src="${c.img}" alt
 let shownGold=null;
 let cexp={}, team=[], levels={}, parties=[[],[],[],[],[]], partyIdx=0;
 let pexp = 0;   // プレイヤー経験値（合計）
-const GAME_VER="0.12.1", GAME_DATE="2026.12.05"; const GAME_BUILD="0365";   // 開発版の更新確認用（公開版には出ない）。公開するたびに時刻(時分)に書き換える   // 公開版を更新するたびにここを上げる
+const GAME_VER="0.13.0", GAME_DATE="2026.12.16"; const GAME_BUILD="0418";   // 開発版の更新確認用（公開版には出ない）。公開するたびに時刻(時分)に書き換える   // 公開版を更新するたびにここを上げる
 const DEV_AVAIL=false;   // 開発中版=true／公開版=false（設定にデバッグモードの項目を出すか）
 try{ const tv=document.getElementById("tver"); if(tv) tv.textContent="Ver "+GAME_VER+(DEV_AVAIL?"（開発中 b"+GAME_BUILD+"）":"")+" ・ "+GAME_DATE+" ・ © 西取手発電所"; }catch(e){}
 let DEV=false; try{ DEV=DEV_AVAIL&&localStorage.getItem("gacha_dev")==="1"; }catch(e){}
@@ -2323,7 +2401,13 @@ function nuh(root,fade){ if(!root) return; root.classList.remove("enter","sfade"
   clearTimeout(root._nt); root._nt=setTimeout(()=>root.classList.remove("enter","sfade"),1300); }
 const FITSEL="#bcmd button,.fxcut .ct,.bname,.bm .n,.bpc .n,.bc .n,.tc .nm,.ts .nm,.zc .nm,.rnm,.fname,.rp,.shd .nm,#bsn,.mcard b,.rrow";
 function fitEl(e){ e.style.fontSize=""; const w=e.clientWidth; if(!w) return; let f=parseFloat(getComputedStyle(e).fontSize), n=0; while(e.scrollWidth>w+1&&f>7&&n++<40){ f-=.5; e.style.fontSize=f+"px"; } }
-let fitQ=0; new MutationObserver(()=>{ if(fitQ) return; fitQ=requestAnimationFrame(()=>{ fitQ=0; document.querySelectorAll(FITSEL).forEach(fitEl); }); }).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* 文字幅合わせ：文字に関係する変更（FITSELの要素の中身・追加）があれば次フレームで即実行。
+   演出パーツなど無関係な変更だけの時は、まとめて0.6秒後に1回だけ実行（全要素の再計算を毎フレーム走らせない）。 */
+const fitHit=recs=>{ for(const r of recs){ let t=r.target; if(t.nodeType!==1) t=t.parentElement; if(t&&t.closest(FITSEL)) return true;
+    for(const n of r.addedNodes){ const e=n.nodeType===1?n:n.parentElement; if(e&&(e.matches(FITSEL)||e.querySelector(FITSEL)||e.closest(FITSEL))) return true; } } return false; };
+let fitQ=0, fitLazy=0; const fitAll=()=>document.querySelectorAll(FITSEL).forEach(fitEl);
+const fitNow=()=>{ clearTimeout(fitLazy); fitLazy=0; if(!fitQ) fitQ=requestAnimationFrame(()=>{ fitQ=0; fitAll(); }); };
+new MutationObserver(recs=>{ if(fitHit(recs)) fitNow(); else if(!fitQ&&!fitLazy) fitLazy=setTimeout(fitNow,600); }).observe(document.body,{childList:true,subtree:true,characterData:true});
 addEventListener("resize",()=>document.querySelectorAll(FITSEL).forEach(fitEl));
 let lastH=null;
 function route(){
@@ -2884,8 +2968,14 @@ function tone(f,at,dur,type="sine",vol=.15){ if(muted) return; const a=audio(); 
 function sweep(f1,f2,dur,type="sawtooth",vol=.08){ if(muted) return; const a=audio(); if(!a) return; const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;
   o.type=type; o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur);
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+dur*.6); g.gain.linearRampToValueAtTime(0,t+dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+.05); }
-function noiseHit(dur,vol,hp){ if(muted) return; const a=audio(); if(!a) return; const n=Math.floor(a.sampleRate*dur), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);
-  for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2); const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type="highpass"; f.frequency.value=hp; const g=a.createGain(); g.gain.value=vol; s.connect(f).connect(g).connect(a.destination); s.start(); }
+/* ノイズ波形は毎回作らず使い回す（同じ長さなら再利用。ホワイトノイズなので聞き分けはつかない） */
+const __nb={};
+function noiseBuf(a,dur,decay){ const k=a.sampleRate+"|"+dur+"|"+(decay?1:0); let b=__nb[k]; if(b) return b;
+  const n=Math.floor(a.sampleRate*dur); b=a.createBuffer(1,n,a.sampleRate); const d=b.getChannelData(0);
+  if(decay) for(let i=0;i<n;i++){ const r=1-i/n; d[i]=(Math.random()*2-1)*r*r; } else for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
+  return __nb[k]=b; }
+function noiseWarm(){ const a=ac; if(!a||noiseWarm.done) return; noiseWarm.done=1; const q=[[.9,1],[.8,1],[.15,1]], run=()=>{ const x=q.shift(); if(!x) return; noiseBuf(a,x[0],x[1]); (window.requestIdleCallback||setTimeout)(run); }; (window.requestIdleCallback||setTimeout)(run); }
+function noiseHit(dur,vol,hp){ if(muted) return; const a=audio(); if(!a) return; const s=a.createBufferSource(); s.buffer=noiseBuf(a,dur,1); const f=a.createBiquadFilter(); f.type="highpass"; f.frequency.value=hp; const g=a.createGain(); g.gain.value=vol; s.connect(f).connect(g).connect(a.destination); s.start(); }
 function fmPing(f,dur,vol,ratio=3.5,depth=2.2){ if(muted) return; const a=audio(); if(!a) return; const t=a.currentTime, c=a.createOscillator(), m=a.createOscillator(), mg=a.createGain(), g=a.createGain();
   c.type="sine"; c.frequency.value=f; m.type="sine"; m.frequency.value=f*ratio; mg.gain.setValueAtTime(f*depth,t); mg.gain.exponentialRampToValueAtTime(1,t+dur*.8);
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
@@ -2928,8 +3018,7 @@ function creak(dur,vol=.05){ if(muted) return; const a=audio(); if(!a) return; c
   lfo.frequency.value=23; lg.gain.value=14; lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);   // ぶるぶる震える感じ
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+dur*.25); g.gain.linearRampToValueAtTime(vol*.7,t+dur*.7); g.gain.linearRampToValueAtTime(0,t+dur);
   o.connect(bp); o2.connect(bp); bp.connect(g).connect(a.destination); [o,o2,lfo].forEach(x=>{ x.start(t); x.stop(t+dur+.05); });
-  const n=Math.floor(a.sampleRate*dur), nb=a.createBuffer(1,n,a.sampleRate), d=nb.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
-  const ns=a.createBufferSource(); ns.buffer=nb; const nf=a.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=700; nf.Q.value=.7; const ng=a.createGain();
+  const ns=a.createBufferSource(); ns.buffer=noiseBuf(a,dur,0); const nf=a.createBiquadFilter(); nf.type="bandpass"; nf.frequency.value=700; nf.Q.value=.7; const ng=a.createGain();
   ng.gain.setValueAtTime(0,t); ng.gain.linearRampToValueAtTime(.05,t+dur*.4); ng.gain.linearRampToValueAtTime(0,t+dur); ns.connect(nf).connect(ng).connect(a.destination); ns.start(t); }
 function boom(){ sweep(160,32,.7,"sine",.4); }
 function fanfare(r){
@@ -3115,6 +3204,13 @@ const DOORPAL=[
   {d1:"#f6e8ff",d2:"#d9a8ff",d3:"#a35cf0",d4:"#3a1670",dg1:"#d9a8ffaa",dg2:"#a35cf055",dt:"#e3c2ffcc",dtg:"#b66bff",wind:"#e3c2ff",flash:"#e9d0ff"}, // SR: 紫確定
   {d1:"#fffdf0",d2:"#ffe9a8",d3:"#ffb84d",d4:"#7a3a05",dg1:"#ffe9a8aa",dg2:"#ffb84d55",dt:"#ffe9a8cc",dtg:"#ffd34d",wind:"#fff3cf",flash:"#fff3c4"}   // SSR: 金確定
 ];
+/* ドアが開く連番画像（13枚）を、前後の2枚を重ねてなめらかにつなぐ */
+const DSEQ_N=13;
+function dseqInit(){ const q=$("dseq"); if(q.childElementCount) return q; for(let i=0;i<DSEQ_N;i++){ const im=new Image(); im.decoding="async"; im.alt=""; im.src="assets/door/f"+String(i).padStart(2,"0")+".webp"; q.appendChild(im); } return q; }
+function dseqSet(p){ const q=dseqInit(), im=q.children, k=Math.max(0,Math.min(1,p))*(DSEQ_N-1), i=Math.min(DSEQ_N-2,Math.floor(k)), f=k-i;
+  for(let j=0;j<DSEQ_N;j++){ const o=j===i?1:(j===i+1?f:0); if(im[j]._o!==o){ im[j]._o=o; im[j].style.opacity=o; } } }
+function dseqReset(){ const q=dseqInit(); q.style.opacity=0; dseqSet(0); }
+function dseqPlay(ms){ return new Promise(res=>{ $("dseq").style.opacity=1; const t0=performance.now(), ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; const st=now=>{ const t=Math.min(1,Math.max(0,(now-t0)/ms)); dseqSet(ez(t)); if(t<1) requestAnimationFrame(st); else res(); }; requestAnimationFrame(st); }); }
 /* ===== 超レア確定演出：ドア → 階段を上る → 右の赤いドアへ ===== */
 const SPECIAL_P=0.35;   // ピックアップ(限定/家事係)キャラが出たとき、この確率で階段ルートになる
 // コツ…コツ…と金属の階段を上る足音（だんだん高く・軽くなる）
@@ -3155,7 +3251,7 @@ async function doorScene0(bi=0,special=false){
   const dc=$("cdoor"), ph=$("dphoto"), leaf=$("dleaf"), lt=$("dlight"), gl=$("dglow"), sh=$("dshade");
   resetCut(); fit();
   const pal=DOORPAL[bi]||DOORPAL[0]; Object.entries(pal).forEach(([k,v])=>dc.style.setProperty("--"+k,v));
-  const vw=document.body.clientWidth, vh=innerHeight, PW=1400, PH=1045, DW=69.4, cx=409.8, cy=756.6, s0=Math.max(vw/PW,vh/PH);
+  const vw=document.body.clientWidth, vh=innerHeight, PW=1400, PH=1045, DW=70.1, cx=406.7, cy=757.5, s0=vw<vh?vw/PW*1.7:Math.max(vw/PW,vh/PH);   // 縦画面は建物の幅がほぼ収まる引きから
   const place=(s,px,py,ms,ease)=>{ ph.style.transition=ms?`transform ${ms}ms ${ease}`:"none"; ph.style.transform=`translate(${vw/2-px*s}px,${vh*.46-py*s}px) scale(${s})`; };
   // ピンポーン（ドアチャイム）
   const chime=()=>{ [[988,0,.5],[784,.42,1.5]].forEach(([f,at,d])=>{ setTimeout(()=>{ fmPing(f,d,.2,2,.35); tone(f,0,d,"sine",.09); tone(f*2,0,d*.5,"sine",.04); },at*1000); }); buzz([40,330,60]); };
@@ -3163,22 +3259,22 @@ async function doorScene0(bi=0,special=false){
   const gacha=()=>{ clack([1900,3300,5400],.06,.5); thud(0,.3,120);                  // カチャッ（鍵・ボルトが外れる）
     clack([850,2100,3900],.09,.7,.16); thud(.16,.45,85);                                  // ガッ（レバーを下げる）
     clack([3100,5200],.05,.35,.34); buzz([30,60,45,90,30]); };                            // チャッ（ラッチが外れる）
-  leaf.style.transition="none"; leaf.style.transform="rotateY(0deg)"; lt.classList.remove("on");
+  leaf.style.transition="none"; leaf.style.transform="rotateY(0deg)"; lt.classList.remove("on"); dc.classList.remove("hi"); dseqReset();
   gl.style.transition="none"; gl.style.opacity=0; sh.classList.remove("dark");
-  place(s0,PW*.5,PH*.52,0); dc.classList.add("on"); void dc.offsetWidth; dc.classList.add("vis");
+  place(s0,PW*.5,PH*.46,0); dc.classList.add("on"); void dc.offsetWidth; dc.classList.add("vis");
   tone(110,0,1.4,"sine",.08);
   await wait(700);
   // 建物からドアへ寄っていく
   const s1=Math.max(s0*1.25, vw*.6/DW);
-  place(s1,cx,cy,2600,"cubic-bezier(.5,.05,.2,1)"); sh.classList.add("dark"); sweep(120,320,2.4,"triangle",.05);
-  await wait(2500);
+  place(s1,cx,cy,3000,"cubic-bezier(.5,.05,.2,1)"); setTimeout(()=>dc.classList.add("hi"),250); sh.classList.add("dark"); sweep(120,320,2.8,"triangle",.05);
+  await wait(2900);
   // ドアをタップすると開く
-  const dh=$("dhint"), DH=163.3;
+  const dh=$("dhint"), DH=162.6;
   dh.style.width=(DW*s1)+"px"; dh.style.height=(DH*s1)+"px"; dh.style.margin=`${-DH*s1/2}px 0 0 ${-DW*s1/2}px`; dh.classList.add("on");
   if(!skipping) await new Promise(r=>{ tapRes=r; });
   dh.classList.remove("on"); chime(); await wait(1250); gacha(); await wait(280);
   // ドアが開く → 止まらずにそのまま中へ（ひと続きのカメラ移動）
-  leaf.style.transition="transform 1.5s cubic-bezier(.35,.05,.2,1)"; leaf.style.transform="rotateY(104deg)";
+  dseqPlay(1500);
   lt.classList.add("on"); gl.style.transition="opacity 1.3s ease-in"; gl.style.opacity=1; sweep(95,60,1.4,"sawtooth",.04); creak(1.5,.055); clack([1400,2600],.05,.18,.05);
   tone(784,.1,.8,"sine",.12); tone(1047,.2,.9,"sine",.12);
   await wait(900);
@@ -3270,7 +3366,7 @@ function codeModal(mode){ let m=$("codem"); if(m) m.remove(); m=document.createE
   document.body.appendChild(m); const t=$("codet"); t.value=code; if(out) setTimeout(()=>{ t.focus(); t.select(); },50);
   m.addEventListener("click",e=>{ if(e.target===m) m.remove(); }); $("codeno").onclick=()=>m.remove();
   $("codego").onclick=async()=>{ const msg=$("codemsg");
-    if(out){ try{ await navigator.clipboard.writeText(t.value); msg.textContent="コピーしました！"; }catch(e){ t.select(); try{ document.execCommand("copy"); msg.textContent="コピーしました！"; }catch(e2){ msg.textContent="長押しして「コピー」してください"; } } return; }
+    if(out){ try{ await navigator.clipboard.writeText(t.value); msg.textContent="コピーしました！"; }catch(e){ t.select(); try{ t.removeAttribute("readonly"); t.setSelectionRange(0,t.value.length); const ok=document.execCommand("copy"); t.setAttribute("readonly",""); if(!ok) throw 0; msg.textContent="コピーしました！"; }catch(e2){ msg.textContent="長押しして「コピー」してください"; } } return; }
     if(!t.value.trim()){ msg.textContent="コードを貼り付けてください"; return; }
     const b=$("codego"); if(!b.dataset.ok){ b.dataset.ok=1; b.textContent="本当に復元する？"; msg.textContent="いまのデータは置き換わります。よければもう一度タップ。"; return; }
     msg.textContent="復元中…"; const r=await window.__saveRestore(t.value); if(r){ msg.textContent=r; b.dataset.ok=""; b.textContent="復元する"; } }; }
@@ -3317,8 +3413,8 @@ function preloadImgs(urls,onProg,cap=8000){ urls=[...new Set(urls)]; let done=0;
   const one=u=>__pre.get(u)||(()=>{ const p=new Promise(res=>{ const im=new Image(); im.decoding="async"; im.onload=()=>{ (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>res(im)); }; im.onerror=()=>res(null); im.src=u; }); __pre.set(u,p); return p; })();
   return Promise.race([Promise.all(urls.map(u=>one(u).then(tick))),new Promise(r=>setTimeout(r,cap))]); }
 (function(){ const t=$("v-title"); if(!t) return; const st=t.querySelector(".tstart"); if(!st) return; const ld=document.createElement("div"); ld.className="tload"; ld.innerHTML='<div class="lb"><i></i></div><small>LOADING 0%</small>'; st.parentNode.insertBefore(ld,st); st.style.display="none"; titleBusy=true;
-  const t0=performance.now(), bar=ld.querySelector("i"), tx=ld.querySelector("small"); let shown=0;
-  const MIN=900; const raf=()=>{ const el=performance.now()-t0; const target=Math.min(1,Math.max(prog,0)); shown+=(Math.min(target,el/MIN)-shown)*.18; bar.style.width=(shown*100)+"%"; tx.textContent="LOADING "+Math.round(shown*100)+"%"; if(shown<.995||!ready) requestAnimationFrame(raf); else finish(); }; let prog=0, ready=false;
+  let t0=performance.now(); const bar=ld.querySelector("i"), tx=ld.querySelector("small"); let shown=0;
+  const MIN=900; const raf=()=>{ if(window.__opWait){ t0=performance.now(); setTimeout(raf,150); return; }   /* オープニング中は待つ（裏で先読みは続ける）。終わってからタイトルのロードを見せる */ const el=performance.now()-t0; const target=Math.min(1,Math.max(prog,0)); shown+=(Math.min(target,el/MIN)-shown)*.18; bar.style.width=(shown*100)+"%"; tx.textContent="LOADING "+Math.round(shown*100)+"%"; if(shown<.995||!ready) requestAnimationFrame(raf); else finish(); }; let prog=0, ready=false;
   const finish=()=>{ bar.style.width="100%"; tx.textContent="LOADING 100%"; setTimeout(()=>{ ld.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards"}).onfinish=()=>ld.remove(); st.style.display=""; st.animate([{opacity:0},{opacity:1}],{duration:500}); titleBusy=false; },250); };
   setTimeout(()=>{ const urls=[], rest=[]; try{ let hero=[]; try{ hero=roomGet(); }catch(e){} CHARS.forEach(c=>{ (hero.includes(c.name)?urls:rest).push(...charUrls(c)); }); }catch(e){} 
     preloadImgs(urls,p=>{ prog=p; },4000).then(()=>{ prog=1; ready=true;   // 最初に必要な（ホームに出るキャラの）画像だけ待つ。残りは起動後に少しずつ裏で読み込む
@@ -3331,7 +3427,7 @@ $("redit").onclick=()=>{ tone(1047,0,.1,"sine",.1); openRoomEdit(); };
 document.querySelectorAll("#hmenu .hm5").forEach(b=>b.onclick=()=>{ tone(880,0,.06,"sine",.09); const t=document.querySelector({battle:".mb.mbt",gacha:".mb.mg",team:".mb.mt",zukan:".mb.mz",set:"#mset"}[b.dataset.k]); if(t) t.click(); });
 $("hprev").onclick=e=>{ e.stopPropagation(); homeTap(-1); }; $("hnext").onclick=e=>{ e.stopPropagation(); homeTap(1); };
 document.querySelectorAll("#sidebar .sdb").forEach(b=>b.onclick=()=>{ tone(880,0,.06,"sine",.09); const m={team:".mb.mt",redit:"#redit",ach:"#achbtn",shop:"#shopbtn",soc:"#socbtn",set:"#mset"}[b.dataset.k], t=document.querySelector(m); if(t) t.click(); });
-setInterval(()=>{ const d=$("achdot"), on=d&&getComputedStyle(d).display!=="none"; const e=document.querySelector('#sidebar .sdb[data-k="ach"] .dot'); if(e) e.style.display=on?"block":"none"; },1500);
+/* 実績の赤丸（サイドバー）は achDot() が状態を変えた時にだけ更新する（常時ポーリングはしない） */
 $("rsdone").onclick=()=>{ roomSet(rsel); $("rsheet").classList.remove("on"); tone(1568,0,.1,"sine",.1); heroIdx=0; renderRoom(); };
 const openSet=()=>{ updSettings(); $("set").classList.add("on"); }, closeSet=()=>$("set").classList.remove("on");
 $("mset").onclick=openSet; $("setclose").onclick=closeSet; $("set").onclick=e=>{ if(e.target===$("set")) closeSet(); };
@@ -3340,6 +3436,138 @@ try{ muted=localStorage.getItem("gacha_muted")==="1"; }catch(e){}
 $("mutebtn").onclick=()=>{ muted=!muted; try{ localStorage.setItem("gacha_muted",muted?"1":"0"); }catch(e){} updSettings(); if(!muted) tone(880,0,.15,"sine",.1); };
 ["goldtog","trialbtn","trialreset"].forEach(id=>$(id).addEventListener("click",()=>{ setTimeout(()=>{ updSettings(); if($("v-menu").classList.contains("on")) renderMenu(); },30); }));
 route();
+
+/* ===== オープニング映像（起動時に1回。SKIPで飛ばせる／設定でOFF可）=====
+   映像ファイルは使わず、ゲーム内のキャラ画像とCSS/WebAudioで組み立てる（画質そのまま・読み込み待ちなし）。
+   再生中は裏のローディング画面・タイトルのアニメを止める（見えない処理は動かさない）。キャラ画像は再生前から先読み。 */
+(function(){
+const OPK="gacha_op";   // "0"=OFF
+const opOn=()=>{ try{ return localStorage.getItem(OPK)!=="0"; }catch(e){ return true; } };
+const css=`
+#op{position:fixed;inset:0;z-index:10050;background:#05040b;overflow:hidden;container-type:size;cursor:pointer;user-select:none;-webkit-user-select:none;font-family:var(--serif,serif);color:#fff;}
+#op.o-bye{transition:opacity .7s ease;opacity:0;pointer-events:none;}
+#op .o-ol{position:absolute;inset:0;pointer-events:none;}
+#op .o-pr{position:absolute;left:0;right:0;top:50%;margin-top:-.7em;text-align:center;font-size:min(3.2cqw,13px);letter-spacing:.6em;padding-left:.6em;color:#f3d49acc;opacity:0;}
+#op .o-cp{position:absolute;left:6cqw;right:6cqw;top:50%;transform:translateY(-50%);text-align:center;font-size:min(4.9cqw,24px);line-height:1.9;letter-spacing:.1em;font-weight:500;text-shadow:0 0 18px #000,0 0 30px #8a6cff55;}
+#op .o-cp span{display:block;opacity:0;white-space:nowrap;}
+#op .o-cp em{font-style:normal;color:#ffd98a;} #op .o-cp .o-c1{font-size:min(7cqw,32px);letter-spacing:.3em;margin-bottom:.5em;text-align:left;padding-left:1em;} #op .o-cp .o-c2{font-size:min(4.4cqw,21px);letter-spacing:.06em;}
+#op .o-fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen;}
+#op .o-cut{position:absolute;inset:0;overflow:hidden;}
+#op .o-cut .o-bg{position:absolute;inset:-10%;background:radial-gradient(circle at 50% 45%,var(--c) 0%,#140f26 62%,#05040b 100%);}
+#op .o-cut .o-sp{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff1c 0 1.2deg,transparent 1.2deg 7deg);-webkit-mask-image:radial-gradient(circle,transparent 18%,#000 46%);mask-image:radial-gradient(circle,transparent 18%,#000 46%);}
+#op .o-cut .o-band{position:absolute;left:-20%;right:-20%;top:58%;height:26cqh;background:linear-gradient(90deg,transparent,var(--c) 30%,var(--c) 70%,transparent);opacity:.5;transform:rotate(-12deg);filter:blur(1px);}
+#op .o-cut .o-pic{position:absolute;left:max(12cqw,calc(50cqw - 27cqh));right:max(12cqw,calc(50cqw - 27cqh));top:9cqh;bottom:22cqh;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px #ffffffcc,0 0 40px var(--c),0 20px 60px #000c;transform:rotate(-3deg);background:#0e0b1c;}
+#op .o-cut.r .o-pic{transform:rotate(3deg);}
+#op .o-cut .o-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;}
+#op .o-cut .o-nm{position:absolute;left:0;right:0;bottom:8cqh;text-align:center;font-size:min(7.4cqw,34px);font-weight:700;letter-spacing:.08em;white-space:nowrap;text-shadow:0 0 16px var(--c),0 3px 0 #000;}
+#op .o-cut .o-rr{position:absolute;left:0;right:0;bottom:calc(8cqh + min(10cqw,46px));text-align:center;font-size:min(3.4cqw,14px);letter-spacing:.5em;padding-left:.5em;color:var(--c);font-family:system-ui,sans-serif;font-weight:900;}
+#op .o-cut .o-pic.sil{background:radial-gradient(circle at 50% 38%,var(--c) 0%,#2b2144 88%);} #op .o-cut .o-pic.sil img{filter:brightness(0) drop-shadow(0 0 14px var(--c));}
+#op .o-tri .o-pn.sil{background:radial-gradient(circle at 50% 35%,var(--c) 0%,#2b2144 90%);} #op .o-tri .o-pn.sil img{filter:brightness(0) drop-shadow(0 0 12px var(--c));}
+#op .o-tri{position:absolute;inset:0;}
+#op .o-tri .o-pn{position:absolute;left:-8%;right:-8%;height:38cqh;overflow:hidden;box-shadow:0 0 0 2px #f3d49acc,0 0 30px #000;background:#0e0b1c;}
+#op .o-tri .o-pn img{position:absolute;left:0;top:-30%;width:100%;height:160%;object-fit:cover;object-position:50% 20%;}
+#op .o-tri .o-pn:nth-child(1){top:-2cqh;transform:rotate(-8deg);} #op .o-tri .o-pn:nth-child(2){top:31cqh;transform:rotate(-8deg);} #op .o-tri .o-pn:nth-child(3){top:64cqh;transform:rotate(-8deg);}
+#op .o-tri .o-tx{position:absolute;left:-10%;right:-10%;padding:10px 0;background:linear-gradient(90deg,transparent,#05040bd9 20%,#05040bd9 80%,transparent);top:50%;transform:translateY(-50%) rotate(-8deg);text-align:center;font-size:min(4.4cqw,20px);letter-spacing:.55em;padding-left:.55em;color:#fff;text-shadow:0 0 10px #000,0 0 22px #000,0 0 4px #000;font-weight:700;}
+#op .o-ui{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;padding:0 14px;z-index:5;pointer-events:none;font-family:system-ui,sans-serif;}
+#op .o-ui *{pointer-events:auto;}
+#op .o-snd{font-size:11px;letter-spacing:.12em;color:#ffffffaa;background:#0007;border:1px solid #ffffff33;border-radius:99px;padding:6px 12px;}
+#op .o-skp{font-size:12px;font-weight:800;letter-spacing:.25em;padding:8px 16px;border-radius:99px;background:#0008;border:1px solid #ffffff55;color:#fff;box-shadow:none;}
+body.opcov #v-title *, body.opcov #v-title, body.opcov #boot *{animation-play-state:paused !important;}
+body.opcov #boot{visibility:hidden;}
+`;
+function opPlay(force){
+  if($("op")) return;
+  if(!force){ window.__opWait=1; const h=location.hash; if(["#menu","#gacha","#zukan","#team","#battle"].includes(h)){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){ location.hash=""; } try{ route(); }catch(e){} }   // 起動時はタイトルへ戻してから流す
+    if($("boot")&&!window.__bootDone){ addEventListener("bootdone",()=>opPlay2(force),{once:true}); return; } }   // 起動時のロードが終わってから
+  opPlay2(force);
+}
+function opPlay2(force){
+  if($("op")) return;
+  if(!document.getElementById("opcss")){ const st=document.createElement("style"); st.id="opcss"; st.textContent=css; document.head.appendChild(st); }
+  const op=document.createElement("div"); op.id="op"; document.body.appendChild(op); document.body.classList.add("opcov");    // 先に黒幕だけ出す（ローディング画面がチラつかないように）
+  const go=()=>opRun(op,force);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go,{once:true}); else go();   // キャラ定義など後ろのスクリプトが揃ってから開始
+}
+function opRun(op,force){
+  /* ---- キャラ選び（画像のあるキャラから。SSR優先） ---- */
+  const RC={N:"#aab4c4",R:"#5aa9ff",SR:"#c07bff",SSR:"#ffd34d"};
+  const opU=c=>{ for(const k of ["stand","room","zk"]){ const v=c.view&&c.view[k]; if(v&&v.src){ const u=imgUrl(v.src); if(u) return u; } } return imgUrl(c.img||"")||imgUrl(c.fullImg||""); };   // ゲーム内で今使っている立ち絵（キャラエディターで差し替えた画像）を優先
+  const pool=CHARS.filter(Boolean).map(c=>({c,u:opU(c)})).filter(x=>x.u);
+  const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const ssr=shuf(pool.filter(x=>x.c.rarity==="SSR")), oth=shuf(pool.filter(x=>x.c.rarity!=="SSR"&&x.c.rarity!=="N"));
+  const seen=new Set(), uniq=a=>a.filter(x=>{ if(seen.has(x.u)) return false; seen.add(x.u); return true; });
+  const cuts=uniq([...ssr.slice(0,4),...oth.slice(0,2),...ssr.slice(4)]).slice(0,6), tri=uniq(ssr).slice(0,3);
+  while(tri.length<3&&cuts.length) tri.push(cuts[tri.length%cuts.length]);
+  const imgs={}, pre=u=>{ if(!u||imgs[u]) return; const im=new Image(); im.decoding="async"; im.src=u; imgs[u]=im; }; [...cuts,...tri].forEach(x=>pre(x.u));   // 先読み（場面が来る前に読み込み・デコード）
+  try{ preloadImgs([...cuts,...tri].map(x=>x.u),null,6000); }catch(e){}
+  const ready=u=>{ const im=imgs[u]; return im&&im.complete&&im.naturalWidth>0; }, bad=u=>{ const im=imgs[u]; return !u||(im&&im.complete&&im.naturalWidth===0); };
+  const fresh=x=>{ const u=opU(x.c); if(u&&u!==x.u){ x.u=u; pre(u); } return x; };   // 設定がクラウドから後で届いたら新しい画像に切り替える
+  setTimeout(()=>{ [...cuts,...tri].forEach(fresh); },2500);
+
+  op.innerHTML=`<div class="o-ol" id="opst"></div><div class="o-fl" id="opfl"></div><div class="o-ui"><span class="o-snd" id="opsnd">${muted?"🔇 効果音OFF中":"🔊 タップで音あり"}</span><button class="o-skp" id="opskip">SKIP ▸▸</button></div>`;
+  const stg=$("opst"), fl=$("opfl"); let snd=false, end=false; const T=[];
+  let off=0; if(!force){ try{ const s0=+sessionStorage.getItem("gacha_op_t")||0, el=Date.now()-s0; if(s0&&el>0&&el<20000) off=el; else sessionStorage.setItem("gacha_op_t",String(Date.now())); }catch(e){} }   // 再生中にデータ復元で再読み込みされたら、続きから
+  const at=(ms,f)=>{ if(ms<off) return; T.push(setTimeout(()=>{ if(!end) f(); },ms-off)); };
+  const A=(el,kf,o)=>el.animate(kf,Object.assign({fill:"forwards",easing:"cubic-bezier(.2,.7,.2,1)"},o));
+  const flash=(o=.9,d=260)=>A(fl,[{opacity:o},{opacity:0}],{duration:d,easing:"ease-out"});
+  const scene=h=>{ const d=document.createElement("div"); d.className="o-ol"; d.innerHTML=h; stg.appendChild(d); const old=[...stg.children].slice(0,-1); old.forEach(o=>o.remove()); return d; };
+  /* ---- 音（タップで有効。曲ファイルなしのシンセ） ---- */
+  const kick=()=>{ if(!snd) return; sweep(150,40,.22,"sine",.32); };
+  const hat=()=>{ if(!snd) return; noiseHit(.05,.05,7000); };
+  const hit=(f=220)=>{ if(!snd) return; noiseHit(.25,.12,900); tone(f,0,.5,"sawtooth",.06); tone(f*2,0,.4,"square",.03); };
+  const pad=(fs,d)=>{ if(!snd) return; fs.forEach(f=>tone(f,0,d,"triangle",.045)); };
+  op.addEventListener("click",e=>{ if(e.target.id==="opskip") return; if(muted){ return; } if(!snd){ snd=true; audio(); $("opsnd").textContent="🔊 サウンドON"; tone(880,0,.12,"sine",.08); } });
+  $("opskip").onclick=e=>{ e.stopPropagation(); finish(true); };
+  function finish(skip){ if(end) return; end=true; T.forEach(clearTimeout); window.__opWait=0; try{ sessionStorage.removeItem("gacha_op_t"); }catch(e){} try{ localStorage.setItem("gacha_op_seen","1"); }catch(e){}
+    if(skip&&snd) tone(660,0,.12,"sine",.08);
+    op.classList.add("o-bye"); document.body.classList.remove("opcov"); setTimeout(()=>op.remove(),750); }
+
+  /* 0.0s　クレジット（約3秒） */
+  at(150,()=>{ const d=scene(`<div class="o-pr">西取手発電所 presents</div>`);
+    A(d.querySelector(".o-pr"),[{opacity:0,letterSpacing:".9em"},{opacity:1,letterSpacing:".6em",offset:.4},{opacity:1,offset:.9},{opacity:0}],{duration:6000,easing:"linear"}); pad([196,294],5.2); });
+  /* 3.4s　キャッチコピー：「人類は」を出し、同じ画面の下に続きの3行を足す */
+  at(6400,()=>{ const d=scene(`<div class="o-cp"><span class="o-c1">「人類は</span><span class="o-c2">すでに霊長目ヒト科ヒト属ヒトだけでは</span><span class="o-c2">分類できない段階にまで</span><span class="o-c2"><em>達している———」</em></span></div>`);
+    const IN=[{opacity:0,transform:"translateY(8px)",filter:"blur(6px)"},{opacity:1,transform:"none",filter:"blur(0)"}], sp=d.querySelectorAll("span");
+    A(sp[0],IN,{duration:900}); pad([196,294],1.6);
+    T.push(setTimeout(()=>{ if(end) return; [1,2,3].forEach(k=>A(sp[k],IN,{duration:1000,delay:(k-1)*120})); pad([220,330],1.6); },1700));
+    T.push(setTimeout(()=>{ if(end) return; A(d.querySelector(".o-cp"),[{transform:"translateY(-50%)"},{transform:"translate(-6px,-50%) skewX(8deg)",filter:"hue-rotate(90deg)"},{transform:"translate(5px,-50%) skewX(-6deg)"},{transform:"translateY(-50%) scale(1.04)",opacity:0}],{duration:360,easing:"steps(4)"}); hit(110); },5700)); });
+  /* 4.5s　キャラの高速カット（0.6秒×6） */
+  const CUT0=12700, CUTD=600;
+  cuts.forEach((x0,i)=>at(CUT0+i*CUTD,()=>{ let x=fresh(x0); if(bad(x.u)){ const alt=[...cuts,...tri].find(y=>ready(y.u)); if(alt) x=alt; }   // 読み込めなかった画像だけ、読めている画像で代用
+    const c=RC[x.c.rarity]||"#fff", side=i%2?"r":"";
+    const d=scene(`<div class="o-cut ${side}" style="--c:${c}"><div class="o-bg"></div><div class="o-sp"></div><div class="o-band"></div><div class="o-pic"><img alt=""></div><div class="o-rr">${x.c.rarity}</div><div class="o-nm"></div></div>`);
+    d.querySelector("img").src=x.u; const own=!!owned[x.c.name], shown=own?x.c.name:"？？？？", nm=d.querySelector(".o-nm"); nm.textContent=shown; nm.style.fontSize=`min(7.4cqw,34px,${(88/Math.max(1,[...shown].length)).toFixed(1)}cqw)`; if(!own) d.querySelector(".o-pic").classList.add("sil");   // 未所持のキャラはシルエット（名前も伏せる）
+    const dir=side?1:-1;
+    A(d.querySelector(".o-pic"),[{transform:`translateX(${dir*-40}%) rotate(${dir*-3}deg) scale(1.15)`,opacity:0},{transform:`translateX(0) rotate(${dir*-3}deg) scale(1)`,opacity:1,offset:.25},{transform:`translateX(${dir*4}%) rotate(${dir*-3}deg) scale(1.03)`,opacity:1}],{duration:CUTD+40,easing:"cubic-bezier(.1,.8,.2,1)"});
+    A(d.querySelector(".o-sp"),[{transform:"rotate(0) scale(1)"},{transform:"rotate(12deg) scale(1.1)"}],{duration:CUTD,easing:"linear"});
+    A(d.querySelector(".o-band"),[{transform:`translateX(${dir*30}%) rotate(-12deg)`},{transform:`translateX(${dir*-30}%) rotate(-12deg)`}],{duration:CUTD,easing:"linear"});
+    A(d.querySelector(".o-nm"),[{opacity:0,transform:"translateX("+(dir*30)+"px)",letterSpacing:".4em"},{opacity:1,transform:"none",letterSpacing:".08em",offset:.35},{opacity:1}],{duration:CUTD});
+    A(d.querySelector(".o-rr"),[{opacity:0},{opacity:1,offset:.3},{opacity:1}],{duration:CUTD});
+    flash(.75,180); kick(); T.push(setTimeout(hat,CUTD/2)); if(x.c.rarity==="SSR") if(snd) tone(1568,.05,.25,"sine",.05); }));
+  /* 8.1s　3人そろい踏み */
+  const TRI0=CUT0+cuts.length*CUTD;
+  at(TRI0,()=>{ const d=scene(`<div class="o-tri">${tri.map(()=>`<div class="o-pn"><img alt=""></div>`).join("")}<div class="o-tx">DAWN OF INHUMANS</div></div>`);
+    const pn=d.querySelectorAll(".o-pn"); pn.forEach((p,i)=>{ const x=fresh(tri[i]); const xs=bad(x.u)?(cuts.find(y=>ready(y.u))||x):x; p.querySelector("img").src=xs.u; if(!owned[xs.c.name]){ p.classList.add("sil"); p.style.setProperty("--c",RC[xs.c.rarity]||"#f3d49a"); }
+      A(p,[{transform:`translateX(${i%2?110:-110}%) rotate(-8deg)`},{transform:"translateX(0) rotate(-8deg)"}],{duration:520,delay:i*110,easing:"cubic-bezier(.15,.85,.25,1)"});
+      A(p.querySelector("img"),[{transform:"translateY(0) scale(1.08)"},{transform:"translateY(-6%) scale(1)"}],{duration:2000,easing:"linear"}); T.push(setTimeout(()=>{ kick(); hit(165+i*55); },i*110)); });
+    A(d.querySelector(".o-tx"),[{opacity:0,letterSpacing:"1.2em"},{opacity:1,letterSpacing:".55em"}],{duration:900,delay:500}); });
+  /* 10.0s　ロゴ（タイトル画面と同じ形でつなぐ） */
+  const LG0=TRI0+1900; if(off>=LG0) T.push(setTimeout(()=>finish(false),0));
+  at(LG0,()=>{ flash(1,900); end=true; T.forEach(clearTimeout); window.__opWait=0; try{ sessionStorage.removeItem("gacha_op_t"); }catch(e){} try{ localStorage.setItem("gacha_op_seen","1"); }catch(e){}   // 白く光って、本物のタイトル画面へそのままつなぐ
+    document.body.classList.remove("opcov"); const ui=op.querySelector(".o-ui"); if(ui) ui.style.display="none";
+    A(stg,[{opacity:1},{opacity:0}],{duration:200}); A(op,[{backgroundColor:"#05040b"},{backgroundColor:"rgba(5,4,11,0)"}],{duration:260,easing:"linear"});
+    const lg=document.querySelector("#v-title.on .tlogo"); if(lg) lg.animate([{transform:"scale(1.35)",opacity:0,filter:"blur(10px)"},{transform:"scale(1)",opacity:1,filter:"blur(0)"}],{duration:1100,easing:"cubic-bezier(.2,.9,.2,1)"});
+    if(snd) fanfare("SSR"); setTimeout(()=>op.remove(),950); });
+
+}
+window.opPlay=opPlay;
+/* 設定に「オープニング」の行を足す（毎回／OFF、今すぐ見る） */
+try{ const mr=$("mutebtn").closest(".srow"); const r=document.createElement("div"); r.className="srow"; r.innerHTML=`<span>🎬 オープニング</span><span style="display:flex;gap:6px"><button id="optog" class="sub"></button><button id="opnow" class="sub">見る</button></span>`; mr.after(r);
+  const upd=()=>{ $("optog").textContent=opOn()?"毎回流す":"OFF"; }; upd();
+  $("optog").onclick=()=>{ try{ localStorage.setItem(OPK,opOn()?"0":"1"); }catch(e){} upd(); tone(880,0,.08,"sine",.08); };
+  $("opnow").onclick=()=>{ try{ closeSet(); }catch(e){} opPlay(true); }; }catch(e){}
+if(opOn()) opPlay(false);
+})();
 
 </script>
 <script>
@@ -3487,6 +3715,7 @@ function modeScreen(){
   if(anyEv) $("mevh").onclick=()=>{ tone(1047,0,.06,"sine",.1); evHub=true; battleOpen(); }; $("mfv").onclick=()=>go("fever"); $("mrn").onclick=()=>go("random"); if(cOpen||DEV) $("mch").onclick=()=>go("chaos");
   if(DEV){ let t=0; $("plvbar").onclick=()=>{ if(++t>=5){ t=0; pexp=Math.max(pexp,plvC(CHAOS_LV)); save(); ptoast("🛠 DEV：プレイヤーLv"+plv()+"にしました"); modeScreen(); } }; }
 }
+
 function battleOpen(){ if(B) return; $("bfight").style.display="none"; $("bend").style.display="none"; setTimeout(resumeCheck,350);
   if(!curMode){ $("bsel").style.display="none"; const was=$("bmode").style.display==="none"; $("bmode").style.display=""; evHub?eventHub():modeScreen(); if(was) nuh($("bmode"),true); return; }
   $("bmode").style.display="none"; const wasS=$("bsel").style.display==="none"; $("bsel").style.display=""; if(wasS) nuh($("bsel"),true); $("bseltitle").textContent=MODEINFO[curMode].t; renderSel(); }
@@ -3515,7 +3744,7 @@ function renderSel(){ rlvLoad(); flvLoad(); flvLoad.done=1; renderRlv();
   const ok=partyMem(team).length>0; $("bwal").style.display="none"; $("bpicked").textContent=`パーティ ${partyIdx+1}`; $("bstart").disabled=!ok;
 }
 $("bstart").onclick=()=>startBattle(); $("bteam").onclick=()=>{ location.hash="#team"; route(); };
-$("bquit").onclick=()=>{ bsaveClear(); B=null; try{ const fe=$("bfever"); if(fe) fe.remove(); const fm=$("bfmax"); if(fm) fm.remove(); }catch(e){} $("bfx").innerHTML=""; document.querySelectorAll("#bfx .peek,.fxcut,.fxcall").forEach(x=>x.remove()); $("bfight").style.display="none"; $("bend").style.display="none"; $("bsel").style.display=""; renderSel(); };
+$("bquit").onclick=()=>{ bsaveClear(); B=null; syncFight(); try{ const fe=$("bfever"); if(fe) fe.remove(); const fm=$("bfmax"); if(fm) fm.remove(); }catch(e){} $("bfx").innerHTML=""; document.querySelectorAll("#bfx .peek,.fxcut,.fxcall").forEach(x=>x.remove()); $("bfight").style.display="none"; $("bend").style.display="none"; $("bsel").style.display=""; renderSel(); };
 const MULT={N:1,R:1.25,SR:1.6,SSR:2.2};
 const expNeed=lv=>Math.round(8+4*lv+.25*lv*lv);   /* 低Lvは少ない経験値で上がり、高Lvほど必要量が加速して増える */
 const expMul=()=>{ if(!B) return 1; const dl=(B.mode==="random"?B.dl:B.mode==="fever"?5+B.stage*.7+((B.dl||1)-1)*1.1:B.mode==="chaos"?70+B.stage*4.8:1)||1; return 1+Math.min(60,dl-1)*.12; };   /* ステージ難易度が高いほど、倒した敵からもらえる経験値が増える */
@@ -3590,14 +3819,15 @@ function mkWave(stage,party){
 const BGMS=["assets/audio/bgm_battle.mp3","assets/audio/bgm_battle2c.mp3"], bgmEl=new Audio(BGMS[0]); bgmEl.loop=true;   // 戦闘BGM：バトルを始めるたびにランダムで選ぶ
  bgmEl.preload="auto"; bgmEl.volume=0;
 const BGM_VOL=.55, BGMN=["曲1（既存）","曲2（五分凛）"]; let bgmWant=false, bgmStop=0, bgmCur=0, bgmGain=(()=>{ let g=/*BGMG*/[0.8,1.8]/*END*/; g=Array.isArray(g)?g.slice():[]; try{ if(DEV_AVAIL){ const o=JSON.parse(localStorage.getItem("ced_bgmgain")||"null"); if(o&&Array.isArray(o.g)) g=o.g; } }catch(e){} return BGMS.map((_,i)=>+g[i]>0?+g[i]:1); })();   // 曲ごとの音量倍率（開発者用に調整可）
-setInterval(()=>{
+const bgmTick=()=>{
   const fight=!!B && $("bfight").style.display!=="none" && location.hash==="#battle" && !document.hidden && !muted;
   if(fight&&!bgmWant){ bgmWant=true; if(bgmEl.paused){ try{ const nx=BGMS[Math.floor(Math.random()*BGMS.length)]; bgmCur=BGMS.indexOf(nx); if(!bgmEl.src.endsWith(nx)){ bgmEl.src=nx; bgmEl.load(); } }catch(e){} try{ bgmEl.currentTime=0; }catch(e){} const p=bgmEl.play(); if(p&&p.catch) p.catch(()=>{ bgmWant=false; }); } }
   else if(!fight&&bgmWant){ bgmWant=false; }
   const tv=bgmWant?Math.min(1,BGM_VOL*(bgmGain[bgmCur]||1)):0, d=tv-bgmEl.volume;
   if(Math.abs(d)>.01) bgmEl.volume=Math.max(0,Math.min(1,bgmEl.volume+Math.sign(d)*Math.min(Math.abs(d),bgmWant?.04:.07))); else bgmEl.volume=tv;
   if(bgmWant) bgmStop=0; else if(!bgmEl.paused){ if(!bgmStop) bgmStop=Date.now(); if(bgmEl.volume<=.01||Date.now()-bgmStop>700){ bgmEl.pause(); bgmStop=0; } }
-},100);
+};
+const bgmLoop=()=>{ try{ bgmTick(); }catch(e){} setTimeout(bgmLoop,document.hidden?1500:(bgmWant||!bgmEl.paused||B)?100:300); }; bgmLoop();   // 戦闘中・曲が鳴っている間だけ100ms、それ以外は間隔をあけて電池を節約
 /* ===== 開発者用：曲ごとのBGM音量調整（開発中版のみ） ===== */
 (function(){ if(!DEV_AVAIL) return;
   const dbSave=async()=>{ try{ const db=await claude.use("db"); if(db) await db.doc("cfg/bgm").set({g:bgmGain,t:Date.now()}); }catch(e){} };
@@ -3621,6 +3851,7 @@ async function battleAssets(chars,cap=9000){
   try{ await preloadImgs(urls,p=>{ if(bar) bar.style.width=Math.round(p*100)+"%"; },cap); }catch(e){}
   clearTimeout(tm); if(ov){ ov.classList.remove("on"); setTimeout(()=>ov&&ov.remove(),300); } }
 async function startBattle(sv){
+  try{ if(!muted){ audio(); noiseWarm(); } }catch(e){}   // 撃破音のノイズ波形を戦闘開始時に空き時間で用意
   if(!sv){ try{ rlvLoad(); flvLoad(); flvLoad.done=1; }catch(e){} }   // 保存済みの難易度を必ず読み直してから開始（初期値Lv1に戻らないように）
   if(sv&&sv.mode==="random") rLv=sv.dl||rLv; if(sv&&sv.mode==="fever") fLv=sv.dl||fLv;
   const test=!!(sv&&sv.test); const party=(sv?sv.party.map(x=>CHARS.find(c=>c.name===x.n)).filter(c=>c&&(test||owned[c.name])):partyMem(team)).map(c=>mkMember(c,test)); raceSyn(party);
@@ -3645,12 +3876,11 @@ function bRender0(act){
   $("bparty").onpointerup=$("bparty").onpointercancel=$("bparty").onpointerleave=()=>{ if(B) clearTimeout(B.lpT); hideTip(); }; $("bparty").oncontextmenu=e=>e.preventDefault();
   $("bparty").onclick=ev=>{ const e=ev.target.closest(".bm.ready"); if(!e) return; if(B.lpDone){ B.lpDone=false; return; } const i=+e.id.slice(2), u=B.party[i]; if(!u||u.hp<=0||u.ug<100||B.lockUlt) return; e.classList.remove("pressed"); void e.offsetWidth; e.classList.add("pressed"); try{ ringFx(e,"#ffd34d"); sparks(e,22,["#fff","#ffd34d","#ff9b3b"],70); }catch(_){} buzz([25,20,45]); if(B.pick&&B.pickRes){ const r=B.pickRes; B.pickRes=null; r({ult:i}); } else if(B.ultQ==null){ B.ultQ=i; blog(`⚡ ${bsn(u.c)}の必殺を準備！ 次の隙に発動する`); tone(988,0,.08,"square",.1); tone(1319,.06,.1,"square",.08); }; };
 }
-function pop(el,txt,cls=""){ if(!el) return; const d=document.createElement("div"); d.dataset.t=Date.now()+950; d.className="dmg "+cls; d.textContent=txt; el.appendChild(d); setTimeout(()=>d.remove(),950); }
+function pop(el,txt,cls=""){ if(!el) return; const d=document.createElement("div"); d.dataset.t=Date.now()+950; d.className="dmg "+cls; d.textContent=txt; el.appendChild(d); setTimeout(()=>d.remove(),950); armSweep(950); }
 function shake(el){ if(!el) return; el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
 const rnd=v=>Math.max(1,Math.round(v*(.9+Math.random()*.2)));
 const D=(fn,ms)=>setTimeout(fn,ms);
-function nsweep(f1,f2,dur,vol=.2,q=1.5){ if(muted) return; const a=audio(); if(!a) return; const t=a.currentTime,n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
-  const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type="bandpass"; f.Q.value=q; f.frequency.setValueAtTime(f1,t); f.frequency.exponentialRampToValueAtTime(f2,t+dur);
+function nsweep(f1,f2,dur,vol=.2,q=1.5){ if(muted) return; const a=audio(); if(!a) return; const t=a.currentTime; const s=a.createBufferSource(); s.buffer=noiseBuf(a,dur,0); const f=a.createBiquadFilter(); f.type="bandpass"; f.Q.value=q; f.frequency.setValueAtTime(f1,t); f.frequency.exponentialRampToValueAtTime(f2,t+dur);
   const g=a.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+dur*.3); g.gain.linearRampToValueAtTime(0,t+dur); s.connect(f).connect(g).connect(a.destination); s.start(t); }
 function sfxHit(o={}){
   const cb=Math.min(B?B.combo:0,12), rp=1+(Math.random()*.2-.1);
@@ -3679,14 +3909,30 @@ function sfxKO(){ boom(); noiseHit(.8,.5,150); sweep(300,30,1,"sawtooth",.22); [
 function sfxCoins(){ for(let i=0;i<22;i++) D(()=>fmPing(1800+Math.random()*2200,.18,.1,3,1.2),i*40+Math.random()*30); }
 /* ---- FX ---- */
 const FXL=()=>$("v-team").classList.contains("on")?$("tfx"):$("bfx");
-function fxEl(cls,html,css,ms){ const d=document.createElement("div"); d.dataset.t=Date.now()+(ms||1000); d.className=cls; if(html) d.innerHTML=html; if(css) d.style.cssText=css; FXL().appendChild(d); setTimeout(()=>d.remove(),ms||1000); return d; }
+function fxEl(cls,html,css,ms){ const d=document.createElement("div"); d.dataset.t=Date.now()+(ms||1000); d.className=cls; if(html) d.innerHTML=html; if(css) d.style.cssText=css; FXL().appendChild(d); setTimeout(()=>d.remove(),ms||1000); armSweep(ms); return d; }
 function bflash(col,ms=300){ fxEl("fxflash","",`background:${col};animation-duration:${ms}ms`,ms+60); }
 function vshake(p=1){ const v=$("v-battle"); v.style.setProperty("--p",p); v.classList.remove("vs"); void v.offsetWidth; v.classList.add("vs"); setTimeout(()=>v.classList.remove("vs"),480); }
 function ctr(el){ const r=el.getBoundingClientRect(), o=FXL().getBoundingClientRect(); return {x:r.left-o.left+r.width/2,y:r.top-o.top+r.height/2}; }
-function sparks(el,n=14,cols=["#fff","#ffd34d","#ff6b8b"],dist=90){ if(!el) return; const c=ctr(el); for(let i=0;i<n;i++){ const a=Math.random()*6.283, d=dist*(.4+Math.random()), col=cols[i%cols.length], z=4+Math.random()*8; fxEl("fxsp","",`left:${c.x}px;top:${c.y}px;width:${z}px;height:${z}px;background:${col};box-shadow:0 0 10px ${col};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`,760); } }
+/* 火花: 大量（24個以上）のときは1枚のcanvasにまとめて描く。DOM要素を130個作ってレイヤーを増やすより軽い。
+   見た目は従来と同じ（放射グラデの玉が ease-out で飛び、縮みながら消える） */
+const SPK={list:[],cv:null,cx:null,raf:0,sprite:{},W:0,H:0,dpr:1};
+function sparkSprite(col){ let c=SPK.sprite[col]; if(c) return c; const S=128, R=S*Math.SQRT1_2, o=document.createElement("canvas"); o.width=o.height=S; const g=o.getContext("2d"), r=g.createRadialGradient(S/2,S/2,0,S/2,S/2,R);
+  r.addColorStop(0,"#fff"); r.addColorStop(.26,col); r.addColorStop(.42,col+"88"); r.addColorStop(.7,col+"00"); g.fillStyle=r; g.beginPath(); g.arc(S/2,S/2,S/2,0,6.2832); g.fill(); return SPK.sprite[col]=o; }
+function sparkEase(t){ let lo=0,hi=1,m=.5; for(let k=0;k<14;k++){ m=(lo+hi)/2; const u=1-m, x=1.74*u*m*m+m*m*m; if(x<t) lo=m; else hi=m; } const u=1-m; return 3*u*m*m+m*m*m; }   // cubic-bezier(0,0,.58,1) = ease-out
+const SPKOK=/^#[0-9a-f]{6}$/i;   // 従来のCSSは #fff+"88" が無効色になり描かれなかったので、同じく6桁hexだけ描く
+function sparkLoop(now){ const k=SPK; if(!k.cv) return; k.cx.setTransform(k.dpr,0,0,k.dpr,0,0); k.cx.clearRect(0,0,k.W,k.H);
+  for(let i=k.list.length-1;i>=0;i--){ const p=k.list[i], t=(now-p.t0)/p.dur; if(t>=1){ k.list.splice(i,1); continue; } if(t<0) continue; const e=sparkEase(t), sz=p.s*(1-.8*e);
+    k.cx.globalAlpha=1-e; k.cx.drawImage(p.img,p.x+p.dx*e-sz/2,p.y+p.dy*e-sz/2,sz,sz); }
+  k.cx.globalAlpha=1; if(k.list.length) k.raf=requestAnimationFrame(sparkLoop); else { k.cv.remove(); k.cv=null; k.raf=0; } }
+function sparksCv(c,n,cols,dist){ const k=SPK, L=FXL(), now=performance.now();
+  if(!k.cv){ const w=L.clientWidth||L.getBoundingClientRect().width, h=L.clientHeight||L.getBoundingClientRect().height, dpr=Math.min(window.devicePixelRatio||1,2); k.dpr=dpr; k.W=w; k.H=h;
+    const cv=document.createElement("canvas"); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); cv.className="fxspcv"; cv.style.cssText="position:absolute;left:0;top:0;width:"+w+"px;height:"+h+"px;pointer-events:none"; L.appendChild(cv); k.cv=cv; k.cx=cv.getContext("2d"); }
+  for(let i=0;i<n;i++){ const a=Math.random()*6.283, d=dist*(.4+Math.random()), col=cols[i%cols.length], z=4+Math.random()*8; if(!SPKOK.test(col)) continue; k.list.push({x:c.x,y:c.y,dx:Math.cos(a)*d,dy:Math.sin(a)*d,s:z*2.8,img:sparkSprite(col),t0:now,dur:700}); }
+  if(!k.raf) k.raf=requestAnimationFrame(sparkLoop); }
+function sparks(el,n=14,cols=["#fff","#ffd34d","#ff6b8b"],dist=90){ if(!el) return; const c=ctr(el); if(n>=24&&FXL().clientWidth){ sparksCv(c,n,cols,dist); return; } for(let i=0;i<n;i++){ const a=Math.random()*6.283, d=dist*(.4+Math.random()), col=cols[i%cols.length], z=4+Math.random()*8; fxEl("fxsp","",`left:${c.x}px;top:${c.y}px;width:${z*2.8}px;height:${z*2.8}px;background:radial-gradient(circle,#fff 0,${col} 26%,${col}88 42%,transparent 70%);--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`,760); } }
 function rise(el,n=14,cols=["#fff"]){ if(!el) return; const c=ctr(el); for(let i=0;i<n;i++){ const col=cols[i%cols.length], z=4+Math.random()*7; fxEl("fxsp","",`left:${c.x+(Math.random()*70-35)}px;top:${c.y+20}px;width:${z}px;height:${z}px;background:${col};box-shadow:0 0 10px ${col};--dx:${Math.random()*24-12}px;--dy:${-60-Math.random()*60}px;animation-delay:${Math.random()*.25}s;animation-duration:.9s`,1300); } }
 function slashFx(el,col="#fff",n=1){ if(!el) return; const c=ctr(el); for(let i=0;i<n;i++) setTimeout(()=>fxEl("fxslash","",`left:${c.x}px;top:${c.y}px;--a:${-60+Math.random()*120}deg;background:linear-gradient(90deg,transparent,${col} 40%,#fff 50%,${col} 60%,transparent)`,400),i*80); }
-function ringFx(el,col="#fff"){ if(!el) return; const c=ctr(el); fxEl("fxring","",`left:${c.x}px;top:${c.y}px;border-color:${col}`,700); }
+function ringFx(el,col="#fff"){ if(!el) return; const c=ctr(el); fxEl("fxring",`<svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="4.5" vector-effect="non-scaling-stroke"/></svg>`,`left:${c.x}px;top:${c.y}px;color:${col}`,700); }
 const ONO=["Pon!","Pon! Pon!","Pon!!","ポン！"], ONOB=["Pon! Pon!!","PON! PON!!","Pon! Pon! Pon!!","ポン！ポン！！"];
 function onoma(el,big,n){ if(!el) return; const c=ctr(el), k=Math.max(1,Math.min(5,n||1)), t=Array(k).fill("Pon!").join(" ")+(k>=3?"!":""), sz=(big?40:28)*(k<=2?1:k===3?.85:k===4?.72:.62); fxEl("fxono"+(big?" big":""),t,`left:${c.x+(Math.random()*40-20)}px;top:${c.y-34}px;--r:${Math.random()*16-8}deg;font-size:${sz}px;white-space:nowrap`,900); }
 function txtAt(el,t,big){ if(!el) return; const c=ctr(el); let x=c.x,y=c.y; try{ const W=FXL().getBoundingClientRect().width, fs=big?56:30, half=Math.min(W/2-6,String(t).length*fs*.52); x=Math.max(half+6,Math.min(W-half-6,x)); y=Math.max(fs*.8+60,y); }catch(e){} fxEl("fxtxt"+(big?" big":""),t,`left:${x}px;top:${y}px`,900); }
@@ -3790,12 +4036,18 @@ const SAY={ "王の絶対勝利":"風になる。絶対勝つぜ。",
  "最高の愛情表現":"今日から、恋の季節だね。",
  "スターバースト":"ずっと待っていたぞ。","ビッグバン":"さあ、終わりにしよう。"
 };
+/* 必殺カットイン中は、不透明の暗幕(.ck opacity:1)が背景を完全に覆うので、見えない背景アニメ(#bbg)を止める。
+   暗幕が出きってから(150ms後)止め、フェードアウト(dur-160ms)が始まる前(dur-200ms)に再開する＝見た目は変わらない */
+let __cover=0;
+function cutCover(dur){ const on=()=>{ document.body.classList.add("cutcover"); }, off=()=>{ if(!--__cover) document.body.classList.remove("cutcover"); };
+  __cover++; setTimeout(on,150); setTimeout(off,Math.max(160,dur-200)); }
 async function cutIn(m,mv,ult,enemy){
   const cf=CUTS[m.c.name]||{c:RARITY[m.c.rarity].color,bg:"radial-gradient(circle,#3a2a60,#120a22)",m:"✨",mo:"up",cry:"",anim:"slide"}, col=enemy?"#ff3b4b":cf.c, say=((!enemy||m.c.name===BONN)&&ult&&m.c.rarity==="SSR"&&mv&&SAY[mv.n])||"", sp=say?saySplit(say):[], dur=say?2600:ult?1250:750;
   const G=[...new Intl.Segmenter("ja",{granularity:"grapheme"}).segment(cf.m)].map(x=>x.segment), mo={up:"cmup",down:"cmdn",side:"cmside",pulse:"cmpulse",glitch:"cmglt"}[cf.mo]||"cmup", N=ult?16:8;
   const motifs=Array.from({length:N},(_,i)=>`<i style="--x:${(Math.random()*92).toFixed(0)}%;--y:${(Math.random()*90).toFixed(0)}%;--s:${(22+Math.random()*34).toFixed(0)}px;--d:${(1.4+Math.random()*1.6).toFixed(2)}s;--dl:${(-Math.random()*2).toFixed(2)}s;animation-name:${mo}">${G[i%G.length]}</i>`).join("");
   const cry=ult&&cf.cry?`<div class="cc" style="--c:${col};font-size:${cf.cry.length<=2?"calc(36*var(--vw))":cf.cry.length<=4?"calc(22*var(--vw))":"calc(11*var(--vw))"}">${cf.cry}</div>`:"";
   const d=fxEl("fxcut"+(ult?" ult":""),`<div class="ck" style="background:${cf.bg};opacity:${ult?1:.86}"></div><div class="cm">${motifs}</div><div class="cs"></div>${cry}<div class="cb" style="--c:${col}"></div><div class="ca ai-${cf.anim}${ult&&cf.face?" face"+(cf.cut?" cut":""):""}">${ult&&cf.face&&!(cvOf(m.c,mv)&&cvOf(m.c,mv).src)?`<img src="${cf.face}" alt="">`:artS(m.c,"cutin@"+(mv&&mv.n))}</div><div class="ct" ${ult?`style="color:color-mix(in srgb,${col} 38%,#fff)"`:""}><small>${enemy?"敵の必殺技":ult?"必殺技":"スキル"}</small>${mv.n}</div>`,"",dur+50);
+  if(ult) cutCover(dur);
   if(say){ { const ca=d.querySelector(".ca"); if(ca) { const vc=[cuOf(m.c,mv),cvOf(m.c,mv)].find(x=>x&&x.ex!=null), e=vc?[vc.ex,vc.ey]:(CUT_EYE[m.c.name]||[50,40]); ca.style.setProperty("--ex",e[0]+"%"); ca.style.setProperty("--ey",e[1]+"%"); } } d.classList.add("say","cw"); setTimeout(()=>{ if(!d.isConnected) return; d.classList.remove("cw"); { const ca=d.querySelector(".ca"); if(ca){ { const vu=cuOf(m.c,mv); if(vu){ ca.classList.remove("face"); ca.innerHTML=artS(m.c,"cutup@"+(mv&&mv.n)); } } const ey=parseFloat(ca.style.getPropertyValue("--ey"))/100||.4; const ex=parseFloat(ca.style.getPropertyValue("--ex"))/100||.5; ca.style.setProperty("--dy",Math.round(d.clientHeight/2-(ca.offsetTop+ey*ca.offsetHeight))+"px"); ca.style.setProperty("--dx",Math.round(d.clientWidth/2-(ca.offsetLeft+ex*ca.offsetWidth))+"px"); } } d.classList.add("cu"); { const q=d.querySelector(".cq"); if(q) q.innerHTML=sayHtml(sp[1],.12); } try{ boom(); sweep(300,1600,.5,"sawtooth",.1); }catch(e){} },1450); }
   if(say) d.insertAdjacentHTML("beforeend",`<div class="cq" style="--c:${col}">${sayHtml(sp[0],.55)}</div>`);
   setTimeout(()=>d.classList.add("out"),dur-160);
@@ -4391,7 +4643,9 @@ async function hurtMember(m,d,o={}){ if(B&&B.eact&&!o.bomb&&(!o.noSos||o.atkb)){
   if(m.hp<=0){ blog(`${bsn(m.c)}は たおれた…`); sparks(el,30,["#888","#ccc","#555"],120); }
   await sl(580);
 }
-(function(){ const go=()=>{ ["benemy","bparty","bastage","bfoe"].forEach(id=>{ const e=document.getElementById(id); if(e&&!e.__go){ e.__go=1; new MutationObserver(()=>{ if(B&&B.strk&&B.strk.size) B.strk.forEach(k=>{ const t=strkEl(k); if(t&&!t.classList.contains("ghost")) t.classList.add("ghost"); }); }).observe(e,{childList:true,subtree:true}); } }); }; go(); setInterval(go,1200); })();
+/* 打ち消し線（strk）の要素が再描画で作り直されても ghost を付け直す。監視は要素ごとに1回だけ張る（定期的な張り直しはしない） */
+function ghostWatch(id){ const e=document.getElementById(id); if(!e||e.__go) return; e.__go=1; new MutationObserver(()=>{ if(B&&B.strk&&B.strk.size) B.strk.forEach(k=>{ const t=strkEl(k); if(t&&!t.classList.contains("ghost")) t.classList.add("ghost"); }); }).observe(e,{childList:true,subtree:true}); }
+["benemy","bparty","bastage"].forEach(ghostWatch);   // #bfoe は foeStage() が作った時に張る
 const strkEl=id=>{ const e=$(id); return e?(e.classList.contains("bm")?e.querySelector(".a"):e):null; };
 const flipSnap=()=>{ const m=new Map(); document.querySelectorAll("#benemy .ec").forEach(e=>m.set(e.id,{x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth})); return m; };
 function flipPlay(m){ if(!m.size) return; document.querySelectorAll("#benemy .ec").forEach(e=>{ const o=m.get(e.id); if(!o||!e.animate) return; const dx=o.x-e.offsetLeft, dy=o.y-e.offsetTop, k=e.offsetWidth?o.w/e.offsetWidth:1; if(Math.abs(dx)<2&&Math.abs(dy)<2&&Math.abs(k-1)<.02) return;
@@ -4415,7 +4669,7 @@ function actorStage(x,y){
   { const two=x&&y&&!x.e&&!y.e;   /* 味方ふたりを並べて出す（増田＋井澤など） */
     $("bastage").querySelectorAll(".aly").forEach(o=>{ const dy=o.dataset.dying; o.classList.toggle("p1",!!two&&!dy&&o.dataset.k===kf(x)); o.classList.toggle("p2",!!two&&!dy&&o.dataset.k===kf(y)); }); } }
 function foeStage(E){   // 味方の行動中、狙っている敵の立ち絵を反対側に出す（横画面）
-  const F=$("bfight"); if(!F) return; let f=$("bfoe"); if(!f){ f=document.createElement("div"); f.id="bfoe"; F.insertBefore(f,F.firstChild); }
+  const F=$("bfight"); if(!F) return; let f=$("bfoe"); if(!f){ f=document.createElement("div"); f.id="bfoe"; F.insertBefore(f,F.firstChild); ghostWatch("bfoe"); }
   try{ const land=matchMedia("(min-aspect-ratio:13/10)").matches, want=land?F:$("bastage"); if(want&&f.parentNode!==want){ if(land) want.insertBefore(f,want.firstChild); else want.appendChild(f); } }catch(e){}
   const key=E?E.c.name+"#"+(B.enemies?B.enemies.indexOf(E):0):""; if(f.dataset.k===key) return; f.dataset.k=key;
   f.querySelectorAll(".fo").forEach(o=>{ if(o.dataset.dying) return; o.dataset.dying=1; const a=o.animate([{opacity:+getComputedStyle(o).opacity||.8},{opacity:0,transform:"translateX(40px)"}],{duration:160,easing:"ease-in",fill:"forwards"}); a.onfinish=()=>o.remove(); });
@@ -4439,14 +4693,27 @@ function sosBanner(who){ blog(`${who}が やらかした…！`); sweep(900,90,.
   bflash("#ff9ac4",320); vshake(1.6); fxEl("fxsos",`<small>SOSO GAGE MAX</small><b>粗相<span>()</span></b>`,"",1900); }
 function oops(el){ /* 「やらかした〜…」は soCall の中央立ち絵に統合（アイコンから出る文字は廃止） */ if(el) shake(el); sweep(520,180,.7,"triangle",.12); D(()=>sweep(300,140,.5,"triangle",.1),450); }
 async function sosou(cur,who){ try{ $("bfight").classList.add("callhide","soso"); return await sosou0(cur,who); } finally{ try{ $("bfight").classList.remove("callhide","soso"); }catch(e){} } }   // SOSOコール中は後ろの立ち絵を全部隠す
-async function sosou0(cur,who){   // 味方側の粗相（悪いことが起きる）
+/* SOSOの効果の大きさ（ここをいじれば調整できる）。miracle/disaster は発生確率 */
+const SO_A={miracle:.3, disaster:.15, mirPow:12, mirBoss:.6};   // 味方の粗相：30%で奇跡（敵全体に攻撃力×12）、15%で大惨事（本人が戦闘不能）
+const SO_E={misfire:.25, selfKo:.25, misPow:18, bossCut:.5, ug:60, sp:2};   // 敵の粗相：誤爆は攻撃力×18、自滅は雑魚なら即撃破・ボスは最大HPの50%
+async function sosou0(cur,who){   // 味方側の粗相（天国か地獄か）
   const pool=alive(), m=(who&&who.hp>0)?who:pool[Math.floor(Math.random()*pool.length)]; if(who) who.sos=0; else B.sos=0; B.act=null; comboEnd(); bRender(); B.enemy=B.sel; sosRender();
   sosBanner(bsn(m.c)); await sl(1500); if(B!==cur) return; sosRender(); oops($("bm"+B.party.indexOf(m))); await sl(soCall(m,false)); if(B!==cur) return;
   if(bn(m)){ await bombBlastAll(m,true); if(B!==cur) return; }
-  const r=Math.random(), T=(t,big)=>{ sosImpact(); return txtAt($("bparty"),t,big); }, cut=v=>Math.max(0,Math.min(v.hp-1,Math.round(v.max*.4)));
-  if(r<.2){ const o=pool.filter(x=>x!==m), v=o.length?o[Math.floor(Math.random()*o.length)]:m; blog(`【うっかり誤爆（こぼし芸）】${bsn(v.c)}に当ててしまった！`); T("うっかり誤爆",true); await sl(500); await hurtMember(v,cut(v),{noSos:true,noWave:true}); }
-  else if(r<.4){ blog("【大ダメージ】盛大にやらかした！ 最大HPの80%ダメージ"); T("大ダメージ",true); await sl(500); await hurtMember(m,Math.max(0,Math.min(m.hp-1,Math.round(m.max*.8))),{noSos:true,big:true,noWave:true}); }
-  else if(r<.6){ blog("【持続ダメージ】じわじわ効いてくる…！ 4ターン、毎ターン最大HPの15%"); T("持続ダメージ",true); await sl(500); m.dotT=4; m.dotP=.15; sfxDebuff(); bRender(); await sl(700); }
+  const r=Math.random(), T=(t,big)=>{ sosImpact(); return txtAt($("bparty"),t,big); }, cut=(v,p)=>Math.max(0,Math.min(v.hp-1,Math.round(v.max*p)));
+  /* SOSOは「天国か地獄か」の大博打：奇跡で一発逆転もあれば、本当に倒れることもある */
+  txtAt($("bparty"),"天国か…地獄か…！？",true); sweep(200,1200,.9,"sawtooth",.08); await sl(900); if(B!==cur) return;
+  if(r<SO_A.miracle){ blog(`【奇跡の粗相】${bsn(m.c)}のやらかしが、まさかの奇跡を起こした！ 敵全体に超特大ダメージ`); T("奇跡の粗相",true);
+    fxEl("fxsos",`<small>MIRACLE SOSO</small><b>奇跡</b><em>やらかしが大逆転を呼んだ！</em>`,"",2000); bflash("#ffd34d",600); bolts(10); await sl(1600); if(B!==cur) return;
+    for(const E of foeLeft().slice()){ if(B!==cur) return; B.enemy=E; bRender(); await hurtEnemy(rnd(m.atk*SO_A.mirPow)*(E.boss?SO_A.mirBoss:1),{crit:true,ult:true,mega:true,noSos:true,col:"#ffd34d"}); }
+    alive().forEach(t=>{ t.sp=Math.min(5,t.sp+2); if(t.ug!=null) t.ug=Math.min(100,t.ug+50); }); blog("💡 みんなのSP+2、必殺ゲージ+50！"); bRender();
+    for(const E of B.enemies.filter(x=>x.hp<=0&&!x.gone)){ B.enemy=E; bRender(); if(await koResolve()) return true; }
+    B.enemy=B.sel=foeLeft()[0]||B.enemy; bRender(); }
+  else if(r<SO_A.miracle+SO_A.disaster){ blog(`【大惨事】${bsn(m.c)}がとんでもないことをやらかした！ 本人は戦闘不能、まわりも巻き添え`); T("大惨事",true); await sl(500);
+    await hurtMember(m,m.hp,{noSos:true,big:true,noWave:true}); if(B!==cur) return;
+    for(const v of alive()){ if(B!==cur) return; await hurtMember(v,cut(v,.3),{noSos:true,noWave:true}); } }
+  else if(r<SO_A.miracle+SO_A.disaster+.17){ const o=pool.filter(x=>x!==m&&x.hp>0), v=o.length?o[Math.floor(Math.random()*o.length)]:m; blog(`【うっかり誤爆（こぼし芸）】${bsn(v.c)}に当ててしまった！ 最大HPの60%`); T("うっかり誤爆",true); await sl(500); await hurtMember(v,cut(v,.6),{noSos:true,noWave:true}); }
+  else if(r<SO_A.miracle+SO_A.disaster+.34){ blog("【持続ダメージ】じわじわ効いてくる…！ 4ターン、毎ターン最大HPの20%"); T("持続ダメージ",true); await sl(500); m.dotT=4; m.dotP=.2; sfxDebuff(); bRender(); await sl(700); }
   else { blog("【誰？】場が凍りつく…"); await freezeField("a",m,false); }
   m.soN=(m.soN||0)+1; bRender(); if(!m.kyo&&m.soN>=KYO_N&&m.hp>0&&B===cur){ await kyoEnter(m,false); }
   if(B===cur&&await utageCheck(cur)) return true;
@@ -4479,11 +4746,12 @@ async function enemySosou0(cur,E){   // 敵側の粗相（敵に悪いことが�
   if(bn(E)){ await bombBlastAll(E,false); if(B!==cur) return false;
     if(E.hp<=0){ E.bombs=[]; return await koResolve(); } }
   const r=Math.random(), T=(t,big)=>{ sosImpact(); return txtAt($("bart"),t,big); }, others=foeLeft().filter(x=>x!==E), P={noSos:true,crit:true,col:"#ffd0e0"};
-  if(r<.2){ const v=others.length?others[Math.floor(Math.random()*others.length)]:E; blog(`【うっかり誤爆（こぼし芸）】${E.name}が ${v===E?"自分":v.name}に特大の一撃を撃ち込んでしまった！`); T("うっかり誤爆",true); await sl(500); B.enemy=v; bRender(); await hurtEnemy(rnd(E.atk*11),{...P,ult:true,mega:true,col:"#ff9ac4"}); if(v.hp<=0){ if(await koResolve()) return true; } B.enemy=E; }
-  else if(r<.4){ blog(`【大ダメージ】${E.name}が盛大にやらかした！ 最大HPの80%ダメージ`); T("大ダメージ",true); await sl(500); await hurtEnemy(Math.round(E.max*.8),{...P,ult:true,mega:true,col:"#ff9ac4"}); }
-  else if(r<.6){ blog(`【持続ダメージ】${E.name}にじわじわ効いてくる…！ 4ターン、毎ターン最大HPの15%`); T("持続ダメージ",true); await sl(500); E.dotT=4; E.dotP=.15; sfxDebuff(); bRender(); await sl(700); }
+  if(r<SO_E.misfire){ const v=others.length?others[Math.floor(Math.random()*others.length)]:E; blog(`【うっかり誤爆（こぼし芸）】${E.name}が ${v===E?"自分":v.name}に特大の一撃を撃ち込んでしまった！`); T("うっかり誤爆",true); await sl(500); B.enemy=v; bRender(); await hurtEnemy(rnd(E.atk*SO_E.misPow),{...P,ult:true,mega:true,col:"#ff9ac4"}); if(v.hp<=0){ if(await koResolve()) return true; } B.enemy=E; }
+  else if(r<SO_E.misfire+SO_E.selfKo){ if(E.boss){ blog(`【自滅】${E.name}が盛大にやらかした！ 最大HPの${Math.round(SO_E.bossCut*100)}%ダメージ`); T("自滅",true); await sl(500); await hurtEnemy(Math.round(E.max*SO_E.bossCut),{...P,ult:true,mega:true,col:"#ff9ac4"}); }
+    else { blog(`【自滅】${E.name}が取り返しのつかないことをやらかした！ そのまま退場`); T("自滅",true); await sl(500); await hurtEnemy(Math.max(E.hp,Math.round(E.max)),{...P,ult:true,mega:true,col:"#ff9ac4"}); } }
+  else if(r<SO_E.misfire+SO_E.selfKo+.2){ blog(`【持続ダメージ】${E.name}にじわじわ効いてくる…！ 4ターン、毎ターン最大HPの20%`); T("持続ダメージ",true); await sl(500); E.dotT=4; E.dotP=.2; sfxDebuff(); bRender(); await sl(700); }
   else { blog("【誰？】場が凍りつく…"); await freezeField("e",E,true); }
-  { const al=alive(); al.forEach(t=>{ if(t.ug!=null) t.ug=Math.min(100,t.ug+40); }); blog("💡 チャンス！ 味方の必殺ゲージが +40！"); bRender(); }
+  { const al=alive(); al.forEach(t=>{ if(t.ug!=null) t.ug=Math.min(100,t.ug+SO_E.ug); t.sp=Math.min(5,t.sp+SO_E.sp); }); blog(`💡 大チャンス！ 味方の必殺ゲージ +${SO_E.ug}、SP +${SO_E.sp}！`); bRender(); }
   E.soN=(E.soN||0)+1; if(!E.kyo&&E.soN>=KYO_N&&E.hp>0&&B===cur){ await kyoEnter(E,true); }
   await sl(250);
   { const dead=B.enemies.filter(x=>x.hp<=0&&!x.gone); if(dead.length){ for(const T of dead){ B.enemy=T; bRender(); if(await koResolve()) return true; } B.enemy=B.sel=foeLeft()[0]||B.enemy; bRender(); return false; } }
@@ -4630,7 +4898,9 @@ function mvDesc(m,mv){
       if(J==="hel"&&mv.t==="heal") L.push("💚ヒーラー：回復+30%込み");
   return {d,x:L.join("／")};
 }
-setInterval(()=>{ const n=Date.now(); document.querySelectorAll("[data-t]").forEach(e=>{ if(n>+e.dataset.t+700) e.remove(); }); },600);
+/* 演出パーツ（data-t）の取り残し掃除：パーツがある間だけ動く（何も無い時は止まっている） */
+var __sweepT=0;
+function armSweep(ms){ if(__sweepT) return; __sweepT=setTimeout(()=>{ __sweepT=0; const n=Date.now(); document.querySelectorAll("[data-t]").forEach(e=>{ if(n>+e.dataset.t+700) e.remove(); }); if(document.querySelector("[data-t]")) armSweep(700); },(ms||1000)+750); }
 const RTAG=new Proxy({},{get:(_,r)=>RARITY[r]?"<s>★</s>".repeat(RARITY[r].stars):r});   // 図鑑・ガチャと同じ★数（N★2／R★3／SR★4／SSR★5）
 function rtagAll(root){ (root||document).querySelectorAll("[data-r]:not([data-rt])").forEach(e=>{ const r=e.dataset.r; if(!r||e.classList.contains("oc")) { e.dataset.rt=1; return; } const a=e.querySelector(".a"); if(!a){ e.dataset.rt=1; return; } e.dataset.rt=1; const i=document.createElement("i"); i.className="rtag "+r; i.innerHTML=RTAG[r]||r; a.appendChild(i); }); }
 { const mo=new MutationObserver(()=>rtagAll()); ["bparty","tslots","tgrid","bgrid","zgrid"].forEach(id=>{ const e=$(id); if(e) mo.observe(e,{childList:true,subtree:true}); }); }
@@ -4772,8 +5042,8 @@ function explode(a){ if(!a) return; const c=ctr(a);
   sparks(a,90,["#fff","#ffd34d","#ff9b3b","#ff4b2b"],250); sparks(a,40,["#fff","#ffe9a8"],120);
   ringFx(a,"#fff"); setTimeout(()=>ringFx(a,"#ffd34d"),90); setTimeout(()=>ringFx(a,"#ff6b2b"),200); setTimeout(()=>ringFx(a,"#ff3b4b"),320);
   fxEl("fxtxt","💥",`left:${c.x}px;top:${c.y}px;font-size:150px;animation:blastPop .75s ease-out forwards`,800);
-  [[-60,-40],[70,-50],[-50,60],[65,55]].forEach(([dx,dy],i)=>setTimeout(()=>fxEl("fxtxt",i%2?"🔥":"💥",`left:${c.x+dx}px;top:${c.y+dy}px;font-size:70px;animation:blastPop .6s ease-out forwards`,700),60+i*70));
-  txtAt(a,"撃破！！",true); a.style.transition="opacity .45s, transform .45s, filter .45s"; a.style.filter="brightness(3)"; a.style.transform="scale(1.7)"; a.style.opacity=0; }
+  [[-60,-40],[70,-50],[-50,60],[65,55]].forEach(([dx,dy],i)=>setTimeout(()=>fxEl("fxtxt","💥",`left:${c.x+dx}px;top:${c.y+dy}px;font-size:70px;animation:blastPop .6s ease-out forwards`,700),60+i*70));
+  txtAt(a,"撃破！！",true); a.style.transition="opacity .45s, transform .45s"; a.style.transform="scale(1.7)"; a.style.opacity=0; }
 const bmin=X=>(X.bombs||[]).reduce((a,b)=>!a||b.cnt<a.cnt?b:a,null), bn=X=>(X.bombs||[]).length;
 function bpush(X,bm){ (X.bombs=X.bombs||[]).push({...bm,fresh:true}); setTimeout(()=>{ (X.bombs||[]).forEach(b=>b.fresh=false); },80); }
 const BPOS=[[78,2],[6,6],[88,44],[0,46],[44,-6],[70,66],[18,64],[46,36],[92,22],[-4,24],[58,82],[30,80]];
@@ -5075,12 +5345,13 @@ function bgSet(){ const el=$("bbg"); if(!el||!B) return; if(!el.dataset.ok){ el.
   const n=BTBG.length, idx=B.max>1?Math.round((B.stage-1)/(B.max-1)*(n-1)):0; el.querySelectorAll(".bgl").forEach((e,i)=>e.classList.toggle("on",i===idx)); }
 /* ---- バトル中は下タブを隠す ---- */
 function syncFight(){ const on=!!B&&$("v-battle").classList.contains("on")&&($("bfight").style.display!=="none"||$("bend").style.display!=="none"); document.body.classList.toggle("infight",on); }
-{ const mo=new MutationObserver(syncFight); ["v-battle","bfight","bend"].forEach(id=>mo.observe($(id),{attributes:true,attributeFilter:["style","class"]})); setInterval(syncFight,500); }
+{ const hp=()=>{ try{ document.documentElement.classList.toggle("hostpad",parseFloat(getComputedStyle(document.documentElement).paddingBottom)>0); }catch(e){} }; hp(); addEventListener("resize",hp); addEventListener("orientationchange",hp); }   /* :root に下padding(安全領域)があるか。向きが変わった時だけ再判定 */
+{ const mo=new MutationObserver(syncFight); ["v-battle","bfight","bend"].forEach(id=>mo.observe($(id),{attributes:true,attributeFilter:["style","class"]})); }   /* 戦闘フラグBの変化は、代入箇所(B=null)とrunStageで直接syncFightを呼ぶ。常駐の500msタイマーは廃止 */
 
 function enemySlideIn(){   // 敵が右からスライドして登場
   try{ const W=Math.max(innerWidth,600); document.querySelectorAll("#benemy .ec").forEach((el,i)=>{ el.animate([{transform:`translateX(${W*.7}px)`,opacity:0},{transform:"translateX(-14px)",opacity:1,offset:.78},{transform:"none",opacity:1}],{duration:950,delay:i*130,easing:"cubic-bezier(.2,.85,.25,1)",fill:"backwards"}); }); }catch(e){} }
 async function runStage(cur){
-  const lid=(B.lid=(B.lid||0)+1), ok=()=>B===cur&&B.lid===lid; B.party.forEach(m=>{ m.bombs=[]; }); B.act=null; B.eact=null; try{ actorStage(null); }catch(e){} bgSet(); syncFight(); blog(`${B.enemies.length>1?B.enemies.length+"体の敵が":B.enemy.name+"が"} あらわれた！`); atbInit(); sfxApply(); bRender(); ordRender(); enemySlideIn(); await stageBanner(B.stage===B.max?"⚠ BOSS ⚠":"STAGE "+B.stage,B.stage===B.max); if(!ok()) return; if(B.sfx&&B.sfx.length){ sfxBanner(); await sl(1500); if(!ok()) return; } await applyPassives(cur); await enemyPassives(cur); if(!ok()) return; atbInit(); ordRender(); await applyChaos(cur); if(!ok()) return;
+  const lid=(B.lid=(B.lid||0)+1), ok=()=>B===cur&&B.lid===lid; B.party.forEach(m=>{ m.bombs=[]; }); B.act=null; B.eact=null; try{ actorStage(null); }catch(e){} bgSet(); syncFight(); blog(`${B.enemies.length>1?B.enemies.length+"体の敵が":B.enemy.name+"が"} あらわれた！`); atbInit(); sfxApply(); bRender(); ordRender(); enemySlideIn(); await stageBanner(B.stage===B.max?"⚠ BOSS ⚠":"STAGE "+B.stage,B.stage===B.max); if(!ok()) return; if(B.sfx&&B.sfx.length){ sfxBanner(); await sl(1500); if(!ok()) return; } await applyPassives(cur); if(!ok()) return; await enemyPassives(cur); if(!ok()) return; atbInit(); ordRender(); await applyChaos(cur); if(!ok()) return;
   while(ok()){
     if(B.ultQ!=null){ const u=B.party[B.ultQ]; B.ultQ=null; if(u&&u.hp>0&&u.ug>=100){ await fireLegend(u); if(await legendGap(cur,ok)) return; } }
     const x=atbNext(); B.turnN=(B.turnN||0)+1;
@@ -5138,10 +5409,10 @@ async function endScreen(win){
     <div class="rlab">— 獲得報酬 —</div><div id="rtbl"></div><div class="rtot" id="rtot"></div><div class="rsub" style="margin-top:4px">経験値 +${(B.exp||0).toLocaleString()}　／　プレイヤー Lv ${plv()}<br>与ダメージ合計 ${(B.dmgTot||0).toLocaleString()}　／　最大ダメージ ${(B.dmgMax||0).toLocaleString()}${B.mode==="fever"?`<br><span style="color:#ffd8f0">フィーバー自己ベスト ${Math.max(A().c.fvdmg||0,B.dmgMax||0).toLocaleString()}${fvNew?"　🏆 更新！":""}</span>`:""}</div>${(()=>{ const L=B.lvlog||{}, ks=Object.keys(L); return ks.length?`<div class="rlab" style="margin-top:10px">— キャラ育成EXP —</div><div class="lvrows">${ks.map(n=>{ const c=CHARS.find(x=>x.name===n), l=L[n]; return `<div class="lvr"><span class="lvi">${art(c)}</span><b>+${l.exp.toLocaleString()} EXP</b><em>Lv ${l.from}${l.to>l.from?` → <u>${l.to}</u>`:""}</em></div>`; }).join("")}</div>`:""; })()}<div id="rbonus"></div>
     <div id="rbtn" style="visibility:hidden">${B.unlLv?`<div class="row" style="margin-bottom:10px"><button class="gold" id="bnext" style="width:100%;box-shadow:0 0 22px #ffd34d88">次のレベルへ ▶ 難易度 Lv ${B.unlLv}</button></div>`:""}<div class="row"><button class="gold" id="bagain">もう一度</button><button class="sub" id="bhome">編成にもどる</button></div><div class="row" style="margin-top:10px"><button class="sub" id="bgo2team">👥 編成＆強化</button><button class="sub" id="bgacha">🎰 ガチャを引く</button></div><div class="row" style="margin-top:10px"><button class="sub" id="bmodes">🗺 モード選択へ</button></div></div>`;
   if(win){ fanfare("SSR"); bconfetti(70); bflash("#fff",400); } else { boom(); bflash("#f00",600); }
-  $("bagain").onclick=()=>{ pay(); B=null; startBattle(); }; if($("bnext")){ const nl=B.unlLv; $("bnext").onclick=()=>{ pay(); const md=B.mode; B=null; if(md==="fever"){ fLv=nl; flvSave(); } else { rLv=nl; rlvSave(); } startBattle(); }; } $("bhome").onclick=()=>{ pay(); B=null; e.style.display="none"; $("bsel").style.display=""; battleOpen(); };
-  $("bmodes").onclick=()=>{ pay(); evHub=(B&&(B.mode==="event"||B.mode==="bon")); B=null; curMode=null; e.style.display="none"; $("bsel").style.display="none"; battleOpen(); };
-  $("bgo2team").onclick=()=>{ pay(); B=null; e.style.display="none"; $("bsel").style.display=""; location.hash="#team"; route(); };
-  $("bgacha").onclick=()=>{ pay(); B=null; e.style.display="none"; $("bsel").style.display=""; location.hash="#gacha"; route(); };
+  $("bagain").onclick=()=>{ pay(); B=null; syncFight(); startBattle(); }; if($("bnext")){ const nl=B.unlLv; $("bnext").onclick=()=>{ pay(); const md=B.mode; B=null; syncFight(); if(md==="fever"){ fLv=nl; flvSave(); } else { rLv=nl; rlvSave(); } startBattle(); }; } $("bhome").onclick=()=>{ pay(); B=null; syncFight(); e.style.display="none"; $("bsel").style.display=""; battleOpen(); };
+  $("bmodes").onclick=()=>{ pay(); evHub=(B&&(B.mode==="event"||B.mode==="bon")); B=null; syncFight(); curMode=null; e.style.display="none"; $("bsel").style.display="none"; battleOpen(); };
+  $("bgo2team").onclick=()=>{ pay(); B=null; syncFight(); e.style.display="none"; $("bsel").style.display=""; location.hash="#team"; route(); };
+  $("bgacha").onclick=()=>{ pay(); B=null; syncFight(); e.style.display="none"; $("bsel").style.display=""; location.hash="#gacha"; route(); };
   await sl(900); const tb=$("rtbl");
   if(!drops.length) tb.innerHTML='<div class="rrow none">報酬なし</div>';
   for(const d of drops){ if(!alive_()) return; const T=TIERS[d.k], r=document.createElement("div"); r.className="rrow";
@@ -5269,7 +5540,7 @@ async function achBanner(){ if(_achBusy) return; _achBusy=true; while(_achQ.leng
     try{ sparks(e,16,["#ffd34d","#fff"],90); }catch(e2){}
     await new Promise(r=>setTimeout(r,3250)); e.remove(); } _achBusy=false; }
 function achCheck(){ const a=A(); let ch=false; for(const x of ACH_LIST){ if(a.d[x.id]) continue; let v=0; try{ v=x.v(); }catch(e){} if(v>=achG(x)){ a.d[x.id]=Date.now(); ch=true; _achQ.push(x); } } if(ch){ achSave(); achBanner(); } achDot(); }
-function achDot(){ const d=$("achdot"); if(!d) return; const a=A(); d.classList.toggle("on",ACH_LIST.some(x=>a.d[x.id]&&!a.cl[x.id])); }
+function achDot(){ const d=$("achdot"); if(!d) return; const a=A(), on=ACH_LIST.some(x=>a.d[x.id]&&!a.cl[x.id]); d.classList.toggle("on",on); const s=document.querySelector('#sidebar .sdb[data-k="ach"] .dot'); if(s) s.style.display=on?"block":"none"; }
 const achRw=r=>[r.cry?`💎 ${r.cry.toLocaleString()}`:"",r.sake?`🍶 推しの酒 ×${r.sake}`:"",r.gold?`◈ ${r.gold.toLocaleString()} G`:"",r.deco?`🎁 ${(decoOf(r.deco)||{}).n||"装飾"}`:""].filter(Boolean).join("　");
 function achClaim(x,btn){ const a=A(); if(!a.d[x.id]||a.cl[x.id]) return false; a.cl[x.id]=1; const r=x.r; if(r.cry) crystal+=r.cry; if(r.sake) items.sake=(items.sake||0)+r.sake; if(r.gold) gold+=r.gold; if(r.deco) giveDeco(r.deco,true); achSave(); save();
   try{ sfxLv(); if(btn){ sparks(btn,26,["#ffd34d","#fff","#9be3ff"],120); ringFx(btn,"#ffd34d"); } }catch(e){} return true; }
@@ -5297,7 +5568,7 @@ if(location.hash==="#battle"){ sfxBus=true; battleOpen(); }
 <script>
 (function(){
 if(typeof DEV_AVAIL==="undefined"||!DEV_AVAIL){ const r=document.getElementById("edrow"); if(r) r.remove(); return; }
-const ASSETS=["assets/face_masuda.jpg", "assets/face_shimanishi.webp", "assets/img01.jpg", "assets/img02.jpg", "assets/img03.webp", "assets/img04.jpg", "assets/img05.webp", "assets/img06.jpg", "assets/img07.jpg", "assets/img08.jpg", "assets/img09.webp", "assets/img10.webp", "assets/img11.webp", "assets/img12.webp", "assets/img13.webp", "assets/img14.jpg", "assets/img15.jpg", "assets/img16.webp", "assets/img17.webp", "assets/img18.webp", "assets/img19.webp", "assets/img20.webp", "assets/img21.webp"];
+const ASSETS=["assets/face_masuda.jpg", "assets/face_shimanishi.webp", "assets/img01.jpg", "assets/img56.webp", "assets/img57.webp", "assets/door/f00.webp", "assets/door/f01.webp", "assets/door/f02.webp", "assets/door/f03.webp", "assets/door/f04.webp", "assets/door/f05.webp", "assets/door/f06.webp", "assets/door/f07.webp", "assets/door/f08.webp", "assets/door/f09.webp", "assets/door/f10.webp", "assets/door/f11.webp", "assets/door/f12.webp", "assets/img03.webp", "assets/img04.jpg", "assets/img05.webp", "assets/img06.jpg", "assets/img07.jpg", "assets/img08.jpg", "assets/img09.webp", "assets/img10.webp", "assets/img11.webp", "assets/img12.webp", "assets/img13.webp", "assets/img14.jpg", "assets/img15.jpg", "assets/img16.webp", "assets/img17.webp", "assets/img18.webp", "assets/img19.webp", "assets/img20.webp", "assets/img21.webp"];
 const $q=(s,r=document)=>r.querySelector(s), esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SC={ stand:{t:"立ち絵(バトル)",w:230,h:290,fit:"contain",pos:"50% 0"}, room:{t:"部屋（ホーム画面）",w:200,h:401,fit:"contain",pos:"50% 100%",room:1}, cutin:{t:"カットイン(引き)",w:280,h:280,fit:"contain",pos:"50% 50%"}, cutup:{t:"カットイン(アップ)",w:280,h:280,fit:"contain",pos:"50% 50%",eye:1}, ico:{t:"アイコン",w:200,h:200,fit:"cover",pos:"50% 50%",round:1}, strike:{t:"攻撃アイコン",w:230,h:230,fit:"contain",pos:"50% 50%"}, call:{t:"コールアイコン",w:220,h:220,fit:"cover",pos:"50% 50%",round:1}, zk:{t:"図鑑",w:170,h:170,fit:"contain",pos:"50% 50%"} };
 const TABS=[["img","見た目"],["base","性能"],["mv","技"],["extra","凸技"],["pasv","パッシブ"],["cut","演出"],["say","セリフ"]];
@@ -5359,7 +5630,7 @@ function battlePv(){ const c=cur(); if(!c) return; const nm=c.name; let bk=null,
   root.classList.remove("on"); try{ location.hash="#battle"; route(); }catch(e){} curMode="random"; try{ $("bmode").style.display="none"; $("bsel").style.display="none"; }catch(e){}
   startBattle({mode:"random",stage:1,test:true,party:[{n:nm}],drops:[]}); try{ B.party.forEach(m=>{ m.max=m.hp=99999; m.sp=5; }); bRender(); }catch(e){}
   const bk2=document.createElement("button"); bk2.id="cpvback"; bk2.textContent="← エディターに戻る"; bk2.style.cssText="position:fixed;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);opacity:.92;z-index:99990;font:inherit;font-size:12px;color:#241606;background:linear-gradient(#e0b85c,#b8892f);border:1px solid #ffe6a0;border-radius:20px;padding:8px 16px;box-shadow:0 4px 14px #000a;font-weight:700";
-  bk2.onclick=()=>{ try{ if(bk==null) localStorage.removeItem(BSAVE()); else localStorage.setItem(BSAVE(),bk); }catch(e){} bk2.remove(); B=null; try{ const f=$("bfx"); if(f) f.innerHTML=""; $("bfight").style.display="none"; $("bend").style.display="none"; $("bsel").style.display=""; try{ bgmEl.pause(); }catch(e){} document.querySelectorAll(".fxcut,.stk2").forEach(x=>x.remove()); }catch(e){} try{ location.hash=(h0&&h0!=="#battle")?h0:"#menu"; route(); }catch(e){} open(nm); }; document.body.appendChild(bk2); }
+  bk2.onclick=()=>{ try{ if(bk==null) localStorage.removeItem(BSAVE()); else localStorage.setItem(BSAVE(),bk); }catch(e){} bk2.remove(); B=null; syncFight(); try{ const f=$("bfx"); if(f) f.innerHTML=""; $("bfight").style.display="none"; $("bend").style.display="none"; $("bsel").style.display=""; try{ bgmEl.pause(); }catch(e){} document.querySelectorAll(".fxcut,.stk2").forEach(x=>x.remove()); }catch(e){} try{ location.hash=(h0&&h0!=="#battle")?h0:"#menu"; route(); }catch(e){} open(nm); }; document.body.appendChild(bk2); }
 const edMvs=n=>{ const seen=new Set(); return [].concat(MV[n]||[],EXTRA[n]||[]).filter(m=>!seen.has(m.n)&&seen.add(m.n)); };   // MVにEXTRAが合流済みなので技名で重複を除く
 function previewPanel(){ const c=cur(), box=document.createElement("div"); box.className="pvc"; const mvs=edMvs(name); box.innerHTML=`<div class="row"><label>演出を見る</label><select class="mvsel">${mvs.map((m,i)=>`<option value="${i}"${m.n===cutMv?" selected":""}>${esc(m.n)}（SP${m.sp||0}）</option>`).join("")}</select><button class="pri" data-a="pcut">▶ カットイン再生</button></div><div class="hint">実際のゲームと同じカットイン（引き→アップ・セリフ・効果音）を画面に再生します。SP4以上は必殺扱い。</div>`; box.querySelector('[data-a=pcut]').onclick=()=>{ const mv=mvs[+box.querySelector(".mvsel").value]; if(mv) playCut(mv); }; return box; }
 const WEBP=(()=>{ try{ return document.createElement("canvas").toDataURL("image/webp").startsWith("data:image/webp"); }catch(e){ return false; } })();
@@ -5539,13 +5810,18 @@ pullDb();
   btn.textContent="FPS"; btn.style.cssText="position:fixed;right:6px;bottom:calc(6px + env(safe-area-inset-bottom));z-index:99999;font:700 11px/1 var(--serif,serif);padding:6px 9px;border-radius:12px;border:1px solid #ffffff55;background:#000a;color:#fff;opacity:.7";
   box.style.cssText="position:fixed;left:6px;top:calc(6px + env(safe-area-inset-top));z-index:99999;pointer-events:none;font:600 11px/1.5 var(--serif,serif);color:#fff;background:#000b;border-radius:8px;padding:6px 9px;white-space:pre;display:none;max-width:70vw";
   document.body.append(btn,box);
-  btn.onclick=()=>{ on=!on; try{ localStorage.setItem("perf_on",on?"1":"0"); }catch(e){} box.style.display=on?"block":"none"; if(on) start(); };
-  box.style.display=on?"block":"none";
-  const log=[]; let n=0, t0=performance.now(), last=t0, mx=0, fps=60, mxShow=0;
-  const f=t=>{ const d=t-last; last=t; n++; if(d>mx) mx=d;
+  /* 実機の切り分け用：重い原因を1つずつ止めてFPSの変化を見る（開発版のみ） */
+  const tg=document.createElement("div"), TG=[["ぼかし","*{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}"],["アニメ","*,*::before,*::after{animation:none !important;transition:none !important}"],["輪郭光","*{filter:none !important}"],["枠の影","*,*::before,*::after{box-shadow:none !important}"],["文字影","*,*::before,*::after{text-shadow:none !important}"],["写真","img{visibility:hidden !important}"],["グラデ","*{background-image:none !important}"]], st=document.createElement("style"); document.head.appendChild(st); const act=new Set();
+  tg.style.cssText="position:fixed;left:6px;top:calc(96px + env(safe-area-inset-top));z-index:99999;display:none;flex-wrap:wrap;gap:5px;max-width:72vw";
+  TG.forEach(([n,c],i)=>{ const b=document.createElement("button"); b.textContent=n+" 切"; b.style.cssText="font:700 11px/1 var(--serif,serif);padding:7px 9px;border-radius:12px;border:1px solid #ffffff55;background:#000b;color:#fff"; b.onclick=()=>{ if(act.has(i)){ act.delete(i); b.style.background="#000b"; b.style.color="#fff"; } else { act.add(i); b.style.background="#ffd34d"; b.style.color="#222"; } st.textContent=[...act].map(k=>TG[k][1]).join("\n"); }; tg.appendChild(b); });
+  document.body.appendChild(tg); const tgShow=()=>{ tg.style.display=on?"flex":"none"; };
+  btn.onclick=()=>{ on=!on; tgShow(); try{ localStorage.setItem("perf_on",on?"1":"0"); }catch(e){} box.style.display=on?"block":"none"; if(on) start(); };
+  box.style.display=on?"block":"none"; tgShow();
+  const log=[]; let n=0, t0=performance.now(), last=t0, mx=0, fps=60, mxShow=0, mn=999, mnShow=0, nf=0, ns=0, shr=0;
+  const f=t=>{ const d=t-last; last=t; n++; if(d>mx) mx=d; if(d>2&&d<mn) mn=d; nf++; if(d<11) ns++;
     if(d>=100){ log.unshift(`${scene()}　${Math.round(d)}ms`); if(log.length>6) log.pop(); }
-    if(t-t0>=1000){ fps=Math.round(n*1000/(t-t0)); mxShow=Math.round(mx); n=0; mx=0; t0=t;
-      if(on){ box.textContent=`FPS ${fps}　最大停止 ${mxShow}ms\n場面: ${scene()}`+(log.length?"\n── 100ms超の停止 ──\n"+log.join("\n"):""); box.style.color=fps>=55?"#bfffcf":fps>=40?"#ffe9a8":"#ffb0b0"; } }
+    if(t-t0>=1000){ fps=Math.round(n*1000/(t-t0)); mxShow=Math.round(mx); mnShow=mn<999?+mn.toFixed(1):0; shr=nf?Math.round(ns/nf*100):0; nf=ns=0; n=0; mx=0; mn=999; t0=t;
+      if(on){ box.textContent=`FPS ${fps}　最大停止 ${mxShow}ms\n11ms未満の間隔 ${shr}%（${shr>=50?"120Hz級":shr<=10?"60Hz級":"混在"}）\n場面: ${scene()}`+(log.length?"\n── 100ms超の停止 ──\n"+log.join("\n"):""); box.style.color=fps>=55?"#bfffcf":fps>=40?"#ffe9a8":"#ffb0b0"; } }
     if(on) requestAnimationFrame(f); else running=false; };   // オフの間はフレーム監視自体を止める（発熱対策）
   let running=false; function start(){ if(running) return; running=true; last=t0=performance.now(); n=0; mx=0; requestAnimationFrame(f); }
   if(on) start();
