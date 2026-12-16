@@ -1,4 +1,4 @@
-# 人外の宴〜IDEA CRISIS〜
+# 人外の宴〜SOSO CRISIS〜
 
 ガチャ＆ATBバトルゲーム。GitHub Pages で公開しています。
 
